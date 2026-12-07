@@ -1,0 +1,11 @@
+[
+  { "code": "de", "label": "Deutsch", "flag": "de", "brochure": "german.pdf", "site": true },
+  { "code": "en", "label": "English", "flag": "gb", "brochure": "english.pdf", "site": true },
+  { "code": "fr", "label": "Français", "flag": "fr", "brochure": "francais.pdf", "site": false },
+  { "code": "es", "label": "Español", "flag": "es", "brochure": "espanol.pdf", "site": false },
+  { "code": "pt", "label": "Português (BR)", "flag": "br", "brochure": "portuguese.pdf", "site": false },
+  { "code": "ko", "label": "한국어", "flag": "kr", "brochure": "korean.pdf", "site": false },
+  { "code": "sv", "label": "Svenska", "flag": "se", "brochure": "swedish.pdf", "site": false },
+  { "code": "id", "label": "Bahasa Indonesia", "flag": "id", "brochure": "indonesian.pdf", "site": false },
+  { "code": "zh", "label": "中文", "flag": "cn", "brochure": "chinese.pdf", "site": false }
+]

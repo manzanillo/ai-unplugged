@@ -1,0 +1,511 @@
+{
+  "slug": "finde-den-schatz",
+  "title": "Find the Treasure",
+  "subtitle": "An agent in the deep-sea labyrinth – rule-based AI",
+  "teaser": "How does a computer find the treasure when it only gets indirect hints? The class solves an underwater labyrinth using nothing but logical reasoning.",
+  "audience": [
+    "Lower secondary",
+    "Upper secondary"
+  ],
+  "about": "The game idea is based on the 1970s video game Hunt the Wumpus, which is also described in the AI textbook “Artificial Intelligence: A Modern Approach” by Stuart Russell and Peter Norvig. An agent moves through an unknown labyrinth full of dangers. Based on indirect hints, it has to apply logical rules to make safe decisions and finally find the treasure. In this activity, the principle is transferred to a child-friendly underwater world.",
+  "ideas": [
+    "AI can infer hidden states from indirect hints.",
+    "Rule-based systems make decisions based on fixed logical rules.",
+    "Knowledge must be represented formally so that a computer can process it.",
+    "Symbolic decision-making is a core topic of knowledge-based AI."
+  ],
+  "needs": [
+    "Print template “Find the Treasure” (download below)"
+  ],
+  "howto": "The students find their way through the deep sea to discover the hidden gold treasure. Dangers lurk along the way: crocodiles and treacherous deep-sea whirlpools. Where they are hiding is not visible – but they can be avoided through logical reasoning. The basis for this is knowledge in the form of rules that are known in advance. The goal is to reach the treasure without running into a crocodile or a whirlpool – solely by applying and cleverly combining these rules.",
+  "materials": {
+    "print": {
+      "label": "Print material “Find the Treasure”"
+    }
+  },
+  "links": {
+    "online": "Online game “Find the Treasure”",
+    "kiki": "Box 13 “Treasure Hunter” (KI in der Kiste, German)"
+  },
+  "sections": [
+    {
+      "id": "context",
+      "title": "Context",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "How can a computer make safe decisions in an unknown environment? At the start of the game, there is no information about where the treasure, the crocodiles and the whirlpools are located. The only things available are hints on squares that have already been uncovered: if a square is directly next to a crocodile, a whirlpool or the treasure, a corresponding hint symbol is shown on it. These facts are linked to a knowledge base, i.e. to rules defined in advance, such as “If there is no crocodile hint on a square, there is no crocodile on any of the adjacent squares”. By applying and combining such rules step by step, it can be deduced which squares are safe – and thus, square by square, a safe path to the treasure can be found. The system does not “know” anything in the human sense; it merely draws logical conclusions from facts and rules."
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "title": "Activity Description",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As preparation, one of the three game boards is printed out and each square is covered with the matching grey cover card (A1 to D4). The students work in small groups. Each group receives the nine rule cards, which together form the *knowledge base*, as well as a set of small marker cards."
+        },
+        {
+          "type": "p",
+          "text": "First, the rules of the knowledge base are discussed together. They can be divided into three groups (Fig. 16)."
+        },
+        {
+          "type": "treasure-rules",
+          "number": 16,
+          "caption": "The nine rule cards form the knowledge base",
+          "groups": [
+            {
+              "title": "Hint rules",
+              "text": "“Directly next to” means horizontally or vertically adjacent – not diagonally.",
+              "rules": [
+                {
+                  "kind": "hint",
+                  "objects": [
+                    "K"
+                  ],
+                  "title": "Crocodile rule",
+                  "text": "Fish bones lie on all squares directly next to a crocodile – and only there."
+                },
+                {
+                  "kind": "hint",
+                  "objects": [
+                    "S"
+                  ],
+                  "title": "Whirlpool rule",
+                  "text": "Waves lie on all squares directly next to a whirlpool – and only there."
+                },
+                {
+                  "kind": "hint",
+                  "objects": [
+                    "T"
+                  ],
+                  "title": "Treasure rule",
+                  "text": "Gold shimmer lies on all squares directly next to the treasure – and only there."
+                }
+              ]
+            },
+            {
+              "title": "Exclusion rules",
+              "rules": [
+                {
+                  "kind": "exclude",
+                  "objects": [
+                    "K",
+                    "T"
+                  ],
+                  "title": "Croc-treasure rule",
+                  "text": "A crocodile and the treasure are never on the same square."
+                },
+                {
+                  "kind": "exclude",
+                  "objects": [
+                    "S",
+                    "T"
+                  ],
+                  "title": "Whirlpool-treasure rule",
+                  "text": "A whirlpool and the treasure are never on the same square."
+                },
+                {
+                  "kind": "exclude",
+                  "objects": [
+                    "K",
+                    "S"
+                  ],
+                  "title": "Croc-whirlpool rule",
+                  "text": "A crocodile and a whirlpool are never on the same square."
+                }
+              ]
+            },
+            {
+              "title": "Count rules",
+              "rules": [
+                {
+                  "kind": "count",
+                  "objects": [
+                    "K"
+                  ],
+                  "count": 1,
+                  "title": "Croc count rule",
+                  "text": "There is exactly one crocodile on the game board."
+                },
+                {
+                  "kind": "count",
+                  "objects": [
+                    "S"
+                  ],
+                  "count": 2,
+                  "title": "Whirlpool count rule",
+                  "text": "There are exactly two whirlpools on the game board."
+                },
+                {
+                  "kind": "count",
+                  "objects": [
+                    "T"
+                  ],
+                  "count": 1,
+                  "title": "Treasure count rule",
+                  "text": "There is exactly one treasure on the game board."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Fig. 17 shows one of the game boards fully uncovered. You can clearly see how the hint rules are implemented: around every crocodile, every whirlpool and the treasure lie the matching hints. If a square is adjacent to several objects, several hints are shown on it."
+        },
+        {
+          "type": "treasure-board",
+          "number": 17,
+          "caption": "Game board 1 fully uncovered – in the game, all squares are covered at the start",
+          "legend": true,
+          "cells": {
+            "D1": [
+              "k",
+              "s"
+            ],
+            "D2": [
+              "K"
+            ],
+            "D3": [
+              "t",
+              "k"
+            ],
+            "D4": [
+              "T"
+            ],
+            "C1": [
+              "S"
+            ],
+            "C2": [
+              "k",
+              "s"
+            ],
+            "C3": [
+              "s"
+            ],
+            "C4": [
+              "t"
+            ],
+            "B1": [
+              "s"
+            ],
+            "B2": [
+              "s"
+            ],
+            "B3": [
+              "S"
+            ],
+            "B4": [
+              "s"
+            ],
+            "A3": [
+              "s"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The game starts on square A1, which is always safe. Its cover card is removed and the hints on the square are examined. Then the students choose a covered square that is adjacent to an already uncovered square and that they consider safe. Before uncovering it, they justify their decision: which hints on the uncovered squares and which rules of the knowledge base imply that there is neither a crocodile nor a whirlpool there? Only then is the cover card removed."
+        },
+        {
+          "type": "p",
+          "text": "To keep track, the students place the small marker cards on the covered squares. This way, they record where there might be a crocodile, a whirlpool or the treasure and – with the crossed-out cards – where this has already been ruled out. Every uncovered square adds new hints, so that assumptions can be confirmed or discarded. Often, a safe conclusion only results from combining several hints and rules, as the example in Fig. 18 shows."
+        },
+        {
+          "type": "treasure-board",
+          "number": 18,
+          "caption": "Example on game board 1: only two hints together with the whirlpool rule reveal where the whirlpool is",
+          "cells": {
+            "D1": [
+              "k",
+              "s"
+            ],
+            "D2": [
+              "K"
+            ],
+            "D3": [
+              "t",
+              "k"
+            ],
+            "D4": [
+              "T"
+            ],
+            "C1": [
+              "S"
+            ],
+            "C2": [
+              "k",
+              "s"
+            ],
+            "C3": [
+              "s"
+            ],
+            "C4": [
+              "t"
+            ],
+            "B1": [
+              "s"
+            ],
+            "B2": [
+              "s"
+            ],
+            "B3": [
+              "S"
+            ],
+            "B4": [
+              "s"
+            ],
+            "A3": [
+              "s"
+            ]
+          },
+          "steps": [
+            {
+              "label": "Step 1",
+              "text": "A1 is empty. According to the hint rules, there is neither a crocodile nor a whirlpool on the neighbouring squares A2 and B1 – both squares are safe.",
+              "uncovered": [
+                "A1"
+              ],
+              "markers": {
+                "A2": [
+                  "K-",
+                  "S-"
+                ],
+                "B1": [
+                  "K-",
+                  "S-"
+                ]
+              }
+            },
+            {
+              "label": "Step 2",
+              "text": "B1 shows waves. According to the whirlpool rule, there is a whirlpool on a neighbouring square. A1 has already been uncovered, so only C1 and B2 are possible.",
+              "uncovered": [
+                "A1",
+                "B1"
+              ],
+              "markers": {
+                "A2": [
+                  "K-",
+                  "S-"
+                ],
+                "C1": [
+                  "S?"
+                ],
+                "B2": [
+                  "S?"
+                ]
+              }
+            },
+            {
+              "label": "Step 3",
+              "text": "A2 is empty, so there is no whirlpool on B2. Together with step 2, it follows: there is a whirlpool on C1 – this square must not be uncovered.",
+              "uncovered": [
+                "A1",
+                "B1",
+                "A2"
+              ],
+              "markers": {
+                "C1": [
+                  "S"
+                ],
+                "B2": [
+                  "K-",
+                  "S-"
+                ],
+                "A3": [
+                  "K-",
+                  "S-"
+                ]
+              },
+              "highlight": [
+                "C1"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "The game is also available as an [online version](activity:finde-den-schatz/spiel). It is suitable for an introduction on the whiteboard and for practice in individual or partner work, and after each move it reports whether the chosen square could be safely deduced from the hints so far and the knowledge base."
+        },
+        {
+          "type": "figure",
+          "number": 19,
+          "src": "/images/activities/finde-den-schatz/aufbau.jpg",
+          "alt": "Game board with partially uncovered squares, next to it rule cards, marker cards and cards on which conclusions are recorded",
+          "caption": "Game setup in use: game board, knowledge base (rule cards) and marker cards",
+          "size": "l"
+        },
+        {
+          "type": "p",
+          "text": "The game is won as soon as the treasure is uncovered. If, on the other hand, a square with a crocodile or a whirlpool is uncovered, the game is lost."
+        },
+        {
+          "type": "p",
+          "text": "In the subsequent reflection, discuss that it is not possible in every game situation to deduce unambiguously from the available facts whether a square is safe. In that case, the existing knowledge is not sufficient for a justified decision, and either a risk has to be taken or further information has to be obtained in another way. Applied to AI systems, this shows: a knowledge-based system can only draw conclusions that follow from its facts and rules."
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The game belongs to knowledge-based AI. Facts about the current situation and rules in the form “if … then” are combined to draw new conclusions. In contrast to learning AI, the rule knowledge is given explicitly here, similar to the expert systems in the activity [Back to the Roots](activity:back-to-the-roots)."
+        },
+        {
+          "type": "p",
+          "text": "The activity thus shows how important a clear representation of knowledge is – and that a system can only reason as well as the rules it is given."
+        }
+      ]
+    }
+  ],
+  "game": {
+    "cta": "Play online",
+    "kicker": "Online game",
+    "title": "Find the Treasure – Online game",
+    "back": "Back to the activity",
+    "lead": "Uncover square by square and find the gold treasure without running into a crocodile or a whirlpool. Justify every move with the hints on the uncovered squares and the rules of the knowledge base.",
+    "plans": [
+      {
+        "id": "plan-1",
+        "label": "Game board 1 (print template)",
+        "objects": {
+          "K": [
+            "D2"
+          ],
+          "S": [
+            "C1",
+            "B3"
+          ],
+          "T": [
+            "D4"
+          ]
+        }
+      },
+      {
+        "id": "plan-2",
+        "label": "Game board 2 (print template)",
+        "objects": {
+          "K": [
+            "C2"
+          ],
+          "S": [
+            "C3",
+            "A4"
+          ],
+          "T": [
+            "D2"
+          ]
+        }
+      },
+      {
+        "id": "plan-3",
+        "label": "Game board 3 (print template)",
+        "objects": {
+          "K": [
+            "C1"
+          ],
+          "S": [
+            "C3",
+            "A3"
+          ],
+          "T": [
+            "B4"
+          ]
+        }
+      }
+    ],
+    "status": {
+      "place": "Tap a covered square to place the card or remove it again. Press Esc or click the card again to stop placing cards.",
+      "end": "All squares are now uncovered. The squares shown in a lighter shade remained covered during the game."
+    },
+    "stats": {
+      "title": "Score",
+      "moves": "Uncovered",
+      "deduced": "Of which safely deducible"
+    },
+    "actions": {
+      "tip": "Hint",
+      "again": "Start over",
+      "new": "New game"
+    },
+    "plan": {
+      "label": "Game board",
+      "random": "Random game board"
+    },
+    "log": {
+      "title": "Log",
+      "empty": "no hints",
+      "start": "Start square",
+      "safe": "deducible",
+      "open": "not deducible",
+      "fatal": "Danger!"
+    },
+    "won": {
+      "title": "Treasure found!",
+      "text": "You uncovered {n} squares.",
+      "perfect": "Every move could be justified logically – that’s exactly how a knowledge-based system works.",
+      "openOne": "One of them could not yet be safely deduced when you uncovered it. Can you manage to make every move safely deducible?",
+      "open": "{n} of them could not yet be safely deduced when you uncovered them. Can you manage to make every move safely deducible?"
+    },
+    "lost": {
+      "K": "Oh no – there was a crocodile on {coord}!",
+      "S": "Oh no – there was a whirlpool on {coord}!",
+      "derivable": "From the hints so far and the knowledge base, you could have deduced that this square was dangerous.",
+      "risk": "The hints so far did not allow you to safely deduce whether this square was dangerous – the move was a risk."
+    },
+    "rules": {
+      "title": "Knowledge base",
+      "intro": "These rules apply to every game board. You can find more about the activity, its use in class and the background on the [activity page](activity:finde-den-schatz)."
+    },
+    "howto": [
+      "The start square A1 is already uncovered and always safe.",
+      "You can only uncover squares that are horizontally or vertically adjacent to an uncovered square.",
+      "Use the hints and the rules to deduce which squares are safe – and which you had better avoid.",
+      "Choose a game mode: without any cards (A), with automatic hint cards (B), or so that you may only uncover a square once you have ruled out both dangers on it with cards (C).",
+      "You win as soon as you uncover the treasure. A crocodile or a whirlpool ends the game."
+    ],
+    "mode": {
+      "title": "Game mode"
+    },
+    "modes": {
+      "a": {
+        "title": "Just uncover",
+        "text": "No cards: you have to remember all hints and conclusions yourself.",
+        "status": "Choose a covered square adjacent to an uncovered square and uncover it."
+      },
+      "b": {
+        "title": "With hint cards",
+        "text": "?-cards automatically appear next to every hint. You place cards for crocodiles and whirlpools you have identified for sure – or rule them out with the X-cards.",
+        "status": "Uncover an adjacent square or use the cards to record where there definitely is a crocodile or whirlpool – and where there isn’t."
+      },
+      "c": {
+        "title": "Prove first, then uncover",
+        "text": "As in B, ?-cards appear automatically. However, a square can only be uncovered once both dangers have been ruled out on it with “no crocodile” and “no whirlpool”.",
+        "status": "Rule out both dangers on an adjacent square – only when “no crocodile” and “no whirlpool” lie on it can it be uncovered."
+      }
+    },
+    "tray": {
+      "title": "Cards",
+      "labels": {
+        "K": "Definitely a crocodile",
+        "S": "Definitely a whirlpool",
+        "K-": "No crocodile",
+        "S-": "No whirlpool"
+      },
+      "hintPointer": "Drag a card onto a covered square. To remove it, drag it off the board again.",
+      "hintTouch": "Tap a card and then a covered square. Tapping the square a second time removes the card again."
+    },
+    "notice": {
+      "safe": "{coord} could be deduced as safe from the hints so far and the knowledge base.",
+      "tip": "Hint: {coord} can be deduced as safe from the hints so far. Can you find the reasoning?",
+      "tipNone": "With the hints so far, no further square can be deduced as safe.",
+      "blocked": "There is a crocodile or whirlpool card on {coord}. Remove it first if you want to uncover the square.",
+      "open": "{coord} could not yet be safely deduced from the hints so far."
+    }
+  }
+}
