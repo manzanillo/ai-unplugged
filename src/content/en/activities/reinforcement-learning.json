@@ -1,0 +1,161 @@
+{
+  "slug": "reinforcement-learning",
+  "title": "Reinforcement Learning",
+  "subtitle": "Beat the Crocodile!",
+  "teaser": "A “paper computer” learns mini chess – with nothing but chocolate tokens as reward and punishment. Game by game, it gets better.",
+  "audience": ["Lower secondary", "Upper secondary"],
+  "about": "We are familiar with computers that can play chess and beat human players with ease. The Chinese board game Go, on the other hand, was long considered so complex that only humans could master it – until Google used AlphaGo to strike fear into professional human players. In this activity, we see how computers can learn strategies for games by themselves, even though they only know the rules of the game.",
+  "ideas": [
+    "Computers can learn through “reward” and “punishment”.",
+    "Computers evaluate the benefits of random actions based on reward and punishment.",
+    "Computers learn strategies or action sequences by striving for maximum reward."
+  ],
+  "needs": [
+    "Per pair of students: 1 “mini chess” board, 3 monkey and 3 crocodile cards, 1 overview of possible moves",
+    "Colourful sweets (e.g. chocolate tokens) or paper tokens to evaluate the moves in 4 different colours (yellow, red, orange, blue; approx. 20 per colour)"
+  ],
+  "howto": "Two students play a game of “mini chess” against each other. One student assumes the role of a “paper” computer. At first, the computer selects its moves randomly, but gradually learns with a candy token system which moves help it to win and which ones end in defeat. Using the strategy that develops this way, the computer gets better and better over time.",
+  "attribution": "This activity is based on an idea of [CS4FN](http://www.cs4fn.org/machinelearning/sweetlearningcomputer.php).",
+  "materials": {
+    "board": { "label": "Game board and pieces" },
+    "moves": { "label": "The computer’s possible moves" },
+    "flowchart": { "label": "Procedure as a flowchart" }
+  },
+  "links": {
+    "online": "Online version “Beat the Crocodile”",
+    "monkey-2d": "Monkey piece for 3D printing (2D)",
+    "monkey-3d": "Monkey piece for 3D printing (3D)",
+    "croco-2d": "Crocodile piece for 3D printing (2D)",
+    "croco-3d": "Crocodile piece for 3D printing (3D)"
+  },
+  "sections": [
+    {
+      "id": "context",
+      "title": "Context",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "How do humans learn to play board or video games? Maybe we watch others playing, or we try out how certain actions or moves influence the game. The more often we win, the better we get at a game. We develop strategies to determine which moves are most successful in certain game situations. In the same way, a computer learns to play games."
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "title": "Activity Description",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The game follows simple chess rules: each piece moves like a pawn, i.e. it can only move straight ahead and can only capture opposing pieces diagonally. One student takes over the monkeys and acts as the human player. Another student assumes the role of the computer in the form of the crocodiles."
+        },
+        {
+          "type": "figure",
+          "number": 8,
+          "src": "/images/activities/reinforcement-learning/abb8-zuege.png",
+          "alt": "3×3 board: a crocodile can move straight ahead (red arrow) or capture a monkey diagonally (yellow arrow)",
+          "caption": "Possible movements of a game piece",
+          "size": "s"
+        },
+        {
+          "type": "p",
+          "text": "One side has won if it manages"
+        },
+        {
+          "type": "list",
+          "items": [
+            "to move one of its pieces to the other end of the board.",
+            "to capture all opposing pieces.",
+            "to ensure that the opponent cannot make any more moves in the next round."
+          ]
+        },
+        {
+          "type": "figure",
+          "number": 9,
+          "src": "/images/activities/reinforcement-learning/abb9-spielfeld.png",
+          "alt": "3×3 board with three monkeys in the top row and three crocodiles in the bottom row",
+          "caption": "Board before the game starts",
+          "size": "s"
+        },
+        {
+          "type": "p",
+          "text": "As preparation, printouts of the computer’s possible moves are spread out in front of the player taking over the crocodiles. Then chocolate tokens (or other coloured tokens) are distributed onto these moves: for each coloured arrow, you place a token of the corresponding colour in the area to the right of the game situation shown (see Fig. 11)."
+        },
+        {
+          "type": "p",
+          "text": "The human player starts. He or she can move freely according to the rules of the game. Then it’s the crocodiles’ turn. The player compares the current board with the possible moves and selects the matching game situation from the given alternatives. For quicker orientation, the turn each game situation belongs to is indicated. In the first round, only the two possibilities for turn 1 have to be considered, in the second round the 10 situations for turn 2 and in round 3 the 7 situations for turn 3. Symmetric game situations are not listed twice. The crocodile player then closes his or her eyes, randomly picks one of the tokens placed next to the respective game situation and moves it onto the depicted board. The colour of the token determines which move is made, and the player moves the piece according to the arrow of the same colour. If, for example, a red token is drawn, the crocodile is moved along the red arrow."
+        },
+        {
+          "type": "figure",
+          "number": 10,
+          "src": "/images/activities/reinforcement-learning/abb10-pfeil.png",
+          "alt": "A crocodile moves one square forward along a red arrow",
+          "caption": "Crocodile is moved along the red arrow",
+          "size": "xs"
+        },
+        {
+          "type": "p",
+          "text": "This procedure is repeated until the winner of the round has been determined. Before a new round is played, the computer adjusts its strategy as follows:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Crocodiles have won:** An additional token in the colour of the last, winning move is placed on the square of that move.",
+            "**Monkeys have won:** The chocolate token that determined the crocodile player’s last move is removed. The monkey player may eat it."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In addition, all tokens are placed to the right of their game situation again."
+        },
+        {
+          "type": "note",
+          "text": "Optional: To simplify the rules, you can also skip adding an additional token when the crocodiles win."
+        },
+        {
+          "type": "figure",
+          "number": 11,
+          "src": "/images/activities/reinforcement-learning/abb11-aufbau.jpg",
+          "alt": "Game setup on a table: mini chess board with pieces and, next to it, the printed possible moves with colourful chocolate tokens",
+          "caption": "Game setup: the distribution of the chocolate tokens shows the strategies learned",
+          "size": "l"
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "At first, the computer will hardly have a chance to win because it chooses its actions randomly (by picking a token with its eyes closed). The more games the computer finishes, the better it gets: it “learns” which moves help it to win and which moves it should avoid because they ended in defeat in the past. In this way, the computer’s strategy is refined step by step."
+        },
+        {
+          "type": "p",
+          "text": "Since the computer is punished for losing and rewarded for winning, we speak of *reinforcement learning* – learning through reward and punishment:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Punishment** = taking away a sweet from a move that led to defeat",
+            "**Reinforcement** = adding a sweet to a move that led to victory"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "This procedure “sorts out” those moves that resulted in defeat, so that at some point only “good” moves remain. In practice, strategies that do not lead to success would not be eliminated immediately; only the probability of their occurrence would be reduced. In this way, the AI system gradually learns which strategy is most suitable in which situation, but does not immediately exclude individual strategies that have not led to success in every case. Although this procedure is simplified in the game by immediately removing moves that led to defeat, it can never happen that all possible moves are eliminated for a game situation: for each situation there is at least one possible action for the computer that does not lead to an immediate defeat."
+        },
+        {
+          "type": "p",
+          "text": "In this way, computers can learn to win a game simply by knowing the rules of the game or its possible inputs. For example, if a computer learns to play the video game Super Mario, it will initially only press keys randomly. This could lead to the computer standing still for minutes or running into the same opponent several times. It analyses the objects or pixels in the image and reacts with inputs. Its goal is to maximize the points scored in the game, which act as a reward. The further the computer can move to the right, the greater the positive reinforcement. Over time, it will learn, for example, that jumping increases its reward if an opponent is immediately to its right, as it advances further in the level by jumping over the opponent. In this way, an AI system’s performance in a game improves bit by bit, whereby the system always tries to maximize its reward (or more precisely: a certain function)."
+        },
+        {
+          "type": "p",
+          "text": "As part of the decontextualisation, have students analyse how the computer’s behaviour develops. It should become clear that the computer arrives at an efficient game strategy by reinforcing purely random actions. Afterwards, for example, a video about the game Super Mario can be used to show how reinforcement learning takes place in a neural network. In particular, let the students reflect on the limits of the strategies learned by the system."
+        },
+        {
+          "type": "p",
+          "text": "You can combine this activity very well with the activity [Back to the Roots: Crocodile Chess and Classic AI](activity:back-to-the-roots) to highlight the contrast between learning systems and traditional AI applications such as rule-based systems."
+        }
+      ]
+    }
+  ]
+}

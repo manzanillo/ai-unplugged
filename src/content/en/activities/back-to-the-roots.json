@@ -1,0 +1,129 @@
+{
+  "slug": "back-to-the-roots",
+  "title": "Back to the Roots",
+  "subtitle": "Crocodile Chess and Classic AI",
+  "teaser": "The same mini chess – but this time the computer follows fixed rules. What is the difference between learning and classic AI?",
+  "audience": ["Lower secondary", "Upper secondary"],
+  "about": "The previous activities deal extensively with learning AI systems. But that’s not all AI has to offer: the origins of AI lie in logic and in the idea of formalizing knowledge mathematically, making it available to machines this way. This activity shows the differences between learning AI and traditional approaches as well as the limits of these systems. For this purpose, the preceding Reinforcement Learning activity is carried out with an expert system, illustrating the very different approaches.",
+  "ideas": [
+    "Knowledge must be representable in a formal way in order to be processed automatically.",
+    "Expert systems can combine rules and facts to generate new knowledge.",
+    "Such AI systems do not make independent decisions but work according to the rules of logic.",
+    "AI systems have processing mechanisms for automatically deducing information from existing knowledge."
+  ],
+  "needs": [
+    "Per pair of students: 1 “mini chess” board, 3 monkey and 3 crocodile cards, 1 overview of rules for the next move"
+  ],
+  "howto": "Just as in the Reinforcement Learning activity, two students play a game of “mini chess” against each other. One student assumes the role of a “paper” computer. If, as we recommend, this activity is combined directly with the preceding Reinforcement Learning activity, it is a good idea to swap roles. Instead of choosing its moves randomly, however, the computer now works according to predefined rules, which are provided as copies.",
+  "materials": {
+    "board": { "label": "Game board and pieces" },
+    "rules": { "label": "Rules for the computer’s moves" }
+  },
+  "links": {
+    "online": "Online version “Beat the Robots”"
+  },
+  "sections": [
+    {
+      "id": "context",
+      "title": "Context",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "How can a computer be programmed to play board or video games? Computers can only “understand” the rules of a game and act accordingly if the rules are presented in such a way that a computer can process them. Knowledge must therefore be formally represented to be available for machine processing (e.g. by mathematical terms). Then the computer can evaluate it with the help of logic and derive its actions from it. AI systems are therefore not really intelligent, but skilfully use different possibilities to derive their behaviour from the knowledge available."
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "title": "Activity Description",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The game follows simple chess rules and has the same basic conditions as described in the [Reinforcement Learning](activity:reinforcement-learning) activity: each piece moves like a pawn, i.e. it can only move straight ahead and can only capture opposing pieces diagonally. One student takes over the monkeys and acts as the human player. Another student assumes the role of the computer in the form of the crocodiles."
+        },
+        {
+          "type": "figure",
+          "number": 12,
+          "src": "/images/activities/reinforcement-learning/abb9-spielfeld.png",
+          "alt": "3×3 board with three monkeys in the top row and three crocodiles in the bottom row",
+          "caption": "Board before the game starts",
+          "size": "s"
+        },
+        {
+          "type": "p",
+          "text": "One side has won if it manages"
+        },
+        {
+          "type": "list",
+          "items": [
+            "to move one of its pieces to the other end of the board.",
+            "to capture all opposing pieces.",
+            "to ensure that the opponent cannot make any more moves in the next round."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In preparation, the player taking over the crocodiles is given a printout of the rules for the computer’s moves. These replace the possible moves and tokens from the *Reinforcement Learning* activity. The human player starts. He or she can move freely according to the rules of the game. Then it’s the crocodiles’ turn. The player compares the current game situation with the rule table and selects the matching scenario from all 10 options; symmetric situations are not listed twice. Then he or she makes the move that the rule demands."
+        },
+        {
+          "type": "figure",
+          "number": 13,
+          "src": "/images/activities/reinforcement-learning/abb10-pfeil.png",
+          "alt": "A crocodile moves one square forward along a red arrow",
+          "caption": "Crocodile is moved along the red arrow",
+          "size": "xs"
+        },
+        {
+          "type": "p",
+          "text": "This procedure is repeated until a winner is determined. Several rounds can be played to check whether the computer is always able to win with the help of its rules."
+        },
+        {
+          "type": "p",
+          "text": "Afterwards, present the extended version of the crocodile chess game with 4×4 squares to the students. Highlight the fact that the rules available to the computer are no longer sufficient. Let the students draw a comparison to the mini chess variant in the *Reinforcement Learning* activity, in which the computer learns: here, too, the computer’s “knowledge” is no longer sufficient. Both systems reach their limits at this point."
+        },
+        {
+          "type": "p",
+          "text": "The students now think about which steps are necessary to adapt the computer’s “knowledge” to the 4×4 version of the game. They realize that the rule-based computer has to be adjusted manually by humans by adding new rules about the best move. In comparison, the learning system can learn the best behaviour for the 4×4 board in the same way as in the previous activity, i.e. by assessing random behaviour, as soon as all new possible moves have been added. The learning system thus needs a new training phase in which the knowledge for the extended game is acquired implicitly, while the new rules must be added explicitly to the rule-based expert system. Here, the human has the task of first determining the best move for each game situation from all possible moves and then formalizing all rules completely and comprehensively. This is not necessary for the learning system."
+        },
+        {
+          "type": "p",
+          "text": "Such an explicit formal representation of the rules that control a system’s actions is, however, hardly possible, if at all, for complex and multi-step problems. In this context, learning AI systems offer the great advantage over expert systems that they can determine such procedures “independently”. Moreover, they can even detect correlations in data that cannot be identified by humans, e.g. because many thousands of data records would have to be considered to find them."
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Logic and knowledge processing play an important role in many areas of computer science and are, furthermore, core topics of artificial intelligence. Since natural language is ambiguous and too diverse to be an appropriate medium for making knowledge accessible to machines, the question of the best possible representation of knowledge for machines has been of decisive importance since the beginnings of AI."
+        },
+        {
+          "type": "p",
+          "text": "Approaches of this “classic” form of AI rely on symbolic knowledge representation, i.e. the explicit representation of knowledge in computer systems, for example with the help of logic. This enables the unambiguous, uniform and precise representation of knowledge that is necessary for processing by a computer. Such representation methods are used, for example, in rule-based expert systems, which still play a role in commercial applications today. In such systems, logical statements that represent facts and rule knowledge are automatically used to draw conclusions about how the computer has to act. In this activity, the facts correspond to the current game situation and the rule knowledge to the instructions on which move has to be made."
+        },
+        {
+          "type": "p",
+          "text": "The fact base represents valid statements. A set of rules represented in “if … then” form makes up the rule base. Formally, this “if … then” form can be expressed, for example, by propositional logic. A control system (inference engine) selects suitable rules based on the facts, evaluates them and acts accordingly. In complex expert systems, the conclusions drawn from rules can in turn serve as input facts for further rules and thus contribute to expanding the fact base."
+        },
+        {
+          "type": "p",
+          "text": "In this activity, the task of the control system is taken over by the student who plays the role of the computer. With the help of the move specifications, which represent the rule base, he or she has to deduce the next move from the current game situation. In a rule-based system, this procedure is called data-driven or *forward chaining*, because it tries to reach a yet unknown goal on the basis of facts. In contrast, *backward chaining* attempts to prove a hypothesis. In that case, we would play the game “backwards”: starting from a game situation in which the computer has won, we would try to deduce the moves necessary to get there."
+        },
+        {
+          "type": "figure",
+          "number": 14,
+          "src": "/images/activities/back-to-the-roots/abb14-aufbau.jpg",
+          "alt": "Game setup: mini chess board with pieces next to the printed rule sheet for the computer",
+          "caption": "Game setup: the rules for the person taking over the computer are clearly defined",
+          "size": "l"
+        },
+        {
+          "type": "p",
+          "text": "Even machine learning, which is the dominant method in artificial intelligence today and has already replaced expert systems and other traditional AI applications in many areas, cannot do without knowledge representation. In technologies such as neural networks, however, this happens implicitly, which is why they are also called sub-symbolic systems: a systematic behaviour is trained and thus a kind of implicit knowledge about underlying correlations is acquired. However, it is difficult to gain insight into the concrete solution processes in these networks, since general rules underlying the data are only represented indirectly in the neural network, for example in the edge weights and activation thresholds of the neurons. More about neural networks can be found in the activity [#deeplearning](activity:deeplearning). CS4FN also offers another activity that models an expert system for noughts and crosses in an unplugged way."
+        }
+      ]
+    }
+  ]
+}

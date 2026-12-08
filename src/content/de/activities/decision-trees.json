@@ -1,0 +1,221 @@
+{
+  "slug": "decision-trees",
+  "title": "Klassifikation mit Entscheidungsbäumen",
+  "subtitle": "Das Gute-Äffchen-Böse-Äffchen-Spiel",
+  "teaser": "Wie trifft ein Computer selbstständig Entscheidungen? Die Klasse entwickelt eigene Entscheidungsbäume und findet heraus, welche Äffchen beißen.",
+  "audience": [
+    "Primarstufe",
+    "Sekundarstufe I",
+    "Sekundarstufe II"
+  ],
+  "about": "Wie trifft ein Computer selbstständig Entscheidungen? Wie entscheidet ein Computer, ob eine Person sportlich ist, einen Kredit erhalten sollte usw.? Solche Klassifikationsvorgänge sind eine häufige Anwendung von KI. In dieser Aktivität haben Schülerinnen und Schüler die Möglichkeit, selbst ein Klassifikationsmodell mithilfe eines Entscheidungsbaumes zu erstellen. Aus den verschiedenen Modellen wird dann das beste Modell ausgewählt.",
+  "ideas": [
+    "KI klassifiziert Daten auf Basis von Mustern.",
+    "KI nutzt das Klassifikationsmodell, das am besten auf gegebene Daten passt.",
+    "Klassifikationsmodelle sind nicht perfekt.",
+    "Bestimmte Merkmalskombinationen lassen auf eine bestimmte Kategorie schließen."
+  ],
+  "needs": [
+    "Äffchenkarten (Vorbereitung: Ausschneiden aus Vorlage A0, alternativ digitale Version)",
+    "Tafel mit Magneten oder Pinnwand"
+  ],
+  "howto": "Die Schülerinnen und Schüler untersuchen, wie die Zugehörigkeit von Beispielelementen (Trainingsdaten) zu einer Kategorie zustande gekommen ist. Dazu entwickeln sie in Paaren Kriterien, mit denen neue Elemente klassifiziert werden können. Im Anschluss werden die entstandenen Modelle mit neuen Beispielen (Testdaten) getestet und die Genauigkeit der Vorhersage bestimmt.",
+  "materials": {
+    "cards-print": {
+      "label": "Äffchenkarten (Druckvorlage)"
+    },
+    "cards-presentation": {
+      "label": "Äffchenkarten (Präsentation)"
+    },
+    "features": {
+      "label": "Merkmalsüberblick der Äffchen"
+    },
+    "cow-horse": {
+      "label": "Alternative Gesichtskarten (Kuh und Pferd)",
+      "note": "Danke an Aman Yadav und CT4EDU für diese Alternative zu den Äffchenkarten."
+    }
+  },
+  "links": {},
+  "sections": [
+    {
+      "id": "kontext",
+      "title": "Kontext",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wir sind Tierpflegerin bzw. Tierpfleger in einem Zoo und für die Fütterung der Äffchen zuständig. Alle Äffchen sehen sehr süß aus, aber wir müssen aufpassen, denn manche Äffchen beißen. Von den Äffchen im Zoo wissen wir bereits, ob sie beißen. Allerdings werden bald neue Tiere zur Gruppe hinzukommen und wir müssen uns nun überlegen, wie wir herausfinden können, welche neuen Äffchen beißen und welche nicht – am besten ohne ihren Zähnen zu nahe zu kommen."
+        }
+      ]
+    },
+    {
+      "id": "ablauf",
+      "title": "Ablauf",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Je nach Zielgruppe entscheiden Sie sich für die elementare Spielvariante mit 20 Bildkarten (blau) oder die fortgeschrittene Variante mit 40 Bildkarten (blau und grün). Bei diesen 20 bzw. 40 Äffchen handelt es sich um alle Tiere des Zoos, d. h. von diesen ist bereits bekannt, ob sie beißen. Sie werden in *Trainings-* und *Testdaten* aufgeteilt. Anhand der Trainingsdaten überlegen wir uns Kriterien, die bestimmen, ob die Äffchen beißen, und prüfen deren Zuverlässigkeit anhand der Testdaten. Die Trainingsdaten werden – unterteilt in die zwei Kategorien beißend und nicht beißend – gut sichtbar an die Tafel gepinnt. Die Testdaten werden zunächst zurückgelegt."
+        },
+        {
+          "type": "p",
+          "text": "Sie können sich selbst Regeln überlegen, nach denen die Äffchen klassifiziert werden, oder einen der untenstehenden Vorschläge nutzen (hierbei ist auch die Verwendung reduzierter Subsets möglich). Die in den Beispielen geltenden Regeln sind anhand von Entscheidungsbäumen illustriert."
+        },
+        {
+          "type": "p",
+          "text": "Machen Sie Ihren Schülerinnen und Schülern zunächst klar, auf welche Details Sie sich konzentrieren könnten, indem Sie das Vorgehen an einem Beispiel illustrieren. Stellen Sie dazu beispielsweise die Äffchenkarten 01 bis 04 und 05 bis 08 gegenüber. In diesem Beispiel ist die Mundform ein Indiz für beißende Äffchen, nicht aber die Augen (Abb. 1)."
+        },
+        {
+          "type": "figure",
+          "number": 1,
+          "src": "/images/activities/decision-trees/abb1-zaehne.png",
+          "alt": "Acht Äffchenkarten: links vier beißende Äffchen mit gefletschten Zähnen, rechts vier nicht beißende",
+          "caption": "In diesem einfachen Beispiel beißen alle Äffchen mit gefletschten Zähnen",
+          "size": "m"
+        },
+        {
+          "type": "p",
+          "text": "Alternativ können Sie in höheren Klassenstufen zunächst auch die einfache Variante des Spiels spielen (Variante 1), um die Regeln und das erforderliche Vorgehen zu verdeutlichen."
+        },
+        {
+          "type": "variant",
+          "title": "Variante 1 (blau)",
+          "data": [
+            {
+              "title": "Variante 1 Trainingsdaten",
+              "rows": [
+                {
+                  "label": "beißend",
+                  "value": "6, 7, 8, 15"
+                },
+                {
+                  "label": "nicht beißend",
+                  "value": "1, 2, 4, 9, 12, 14, 17, 18"
+                }
+              ]
+            },
+            {
+              "title": "Variante 1 Testdaten",
+              "rows": [
+                {
+                  "label": "beißend",
+                  "value": "3, 5, 11, 19"
+                },
+                {
+                  "label": "nicht beißend",
+                  "value": "10, 13, 16, 20"
+                }
+              ]
+            }
+          ],
+          "tree": {
+            "q": "Lächelt der Mund?",
+            "yes": "Beißt",
+            "no": {
+              "q": "X-Augen?",
+              "yes": "Beißt",
+              "no": "Beißt nicht"
+            }
+          }
+        },
+        {
+          "type": "variant",
+          "title": "Variante 2 (blau & grün)",
+          "data": [
+            {
+              "title": "Variante 2 Trainingsdaten",
+              "rows": [
+                {
+                  "label": "beißend",
+                  "value": "1, 2, 5, 9, 10, 14, 15, 16, 17, 28, 33, 35, 36"
+                },
+                {
+                  "label": "nicht beißend",
+                  "value": "4, 7, 12, 19, 22, 23, 24, 25, 30, 32, 37, 38, 39, 40"
+                }
+              ]
+            },
+            {
+              "title": "Variante 2 Testdaten",
+              "rows": [
+                {
+                  "label": "beißend",
+                  "value": "6, 13, 18, 34"
+                },
+                {
+                  "label": "nicht beißend",
+                  "value": "3, 8, 11, 20, 21, 26, 27, 29, 31"
+                }
+              ]
+            }
+          ],
+          "tree": {
+            "q": "Offener Mund?",
+            "yes": "Beißt",
+            "no": {
+              "q": "Mind. ein Auge offen?",
+              "yes": {
+                "q": "Accessoire?",
+                "yes": "Beißt nicht",
+                "no": "Beißt"
+              },
+              "no": "Beißt nicht"
+            }
+          }
+        },
+        {
+          "type": "p",
+          "text": "Die Schülerinnen und Schüler bilden Zweierteams und überlegen sich anhand der Trainingsdaten Kriterien, wie sie beißende von nicht beißenden Äffchen unterscheiden können. Diese müssen so eindeutig notiert werden, dass sie im Anschluss von einem anderen Team angewendet werden können. Eine Möglichkeit der Notation sind Entscheidungsbäume. Das Vorhandensein bzw. die Abwesenheit eines bestimmten Merkmals ermöglicht hier die klare Zuordnung zu einer Gruppe. Die Nutzung von Entscheidungsbäumen ist optional, alternativ ist auch das konkrete Aufschreiben von Regeln denkbar. Am Ende dieser *Trainingsphase* werden die formulierten Kriterien mit einem anderen Team getauscht."
+        },
+        {
+          "type": "p",
+          "text": "Nun werden den Schülerinnen und Schülern nacheinander Bilder der restlichen Äffchen (Testdaten) gezeigt. Für jedes Äffchen-Bild müssen die Teams unter Verwendung des Regelschemas einer anderen Gruppe entscheiden, ob das Äffchen beißt oder nicht. Jedes Team notiert die getroffene Entscheidung. Nachdem alle Äffchen gezeigt wurden, wird ausgewertet, welches Team bei den meisten Äffchen das Beißverhalten richtig bewertet hat. Dabei fällt auf, dass viele Klassifikationsmodelle die Äffchen zwar mehrheitlich richtig kategorisieren, es jedoch schwer ist, alle Tiere richtig einzuordnen. Für uns als Tierpflegerin bzw. Tierpfleger ist es also am sinnvollsten, das erfolgreichste Modell bei der Fütterung der neuen Äffchen zu nutzen, auch wenn wir dadurch nicht sicherstellen können, dass wir wirklich nie gebissen werden."
+        },
+        {
+          "type": "figure",
+          "number": 2,
+          "src": "/images/activities/decision-trees/abb2-aeffchen21.png",
+          "alt": "Äffchenkarte Nummer 21 mit einer Maske über den Augen",
+          "caption": "Für Äffchen 21 kann man keine Kriterien aus den Daten ableiten",
+          "size": "s"
+        },
+        {
+          "type": "p",
+          "text": "In der fortgeschrittenen Variante kann Bild Nr. 21 (siehe Abb. 2) verwendet werden, um zu thematisieren, wie problematisch es für ein KI-System ist, wenn sich die Merkmalsausprägung eines Elements deutlich von den Trainingsdaten unterscheidet. Wir haben bisher keine Erfahrung mit den Merkmalen von Bild Nr. 21, da dieses Äffchen eine neue, unbekannte Mund-Form hat. Dementsprechend ist die Zuordnung des Äffchens nicht sinnvoll möglich. In der Praxis ist das Verhalten der KI in diesem Fall nur schwer vorhersehbar. Alternativ können Sie auch das Bild eines völlig anderen Tieres verwenden, um den Unterschied zu den bisher gezeigten Elementen noch deutlicher herauszustellen."
+        },
+        {
+          "type": "p",
+          "text": "Diese Beispiele lassen sich dann auch auf die Realität übertragen: Eine Bank vergibt an einen bestimmten Kunden unerwarteterweise keinen Kredit mehr oder das selbstfahrende Auto erkennt Blätter auf der Straße als Gefahrensituation und leitet irrtümlicherweise eine Vollbremsung ein. In derartigen Situationen kann von KI auch eine Gefahr ausgehen, wenn die Gründe für bestimmte Entscheidungen nicht mehr nachvollziehbar sind."
+        },
+        {
+          "type": "figure",
+          "number": 3,
+          "src": "/images/activities/decision-trees/abb3-tafel.jpg",
+          "alt": "Äffchenkarten an einer Tafel, sortiert in die Spalten „Beißt“ und „Beißt nicht“",
+          "caption": "Trainingsdaten unterteilt in zwei Kategorien",
+          "size": "l"
+        }
+      ]
+    },
+    {
+      "id": "hintergrund",
+      "title": "Hintergrund",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kategorienbildung wird durch das Erkennen von sich wiederholenden Mustern bei einzelnen Elementen möglich. Wie aber hängen diese Aspekte mit künstlicher Intelligenz zusammen?"
+        },
+        {
+          "type": "p",
+          "text": "Beim sogenannten überwachten Lernen (*Supervised Learning*) beobachtet die KI eine Reihe von Ein- und Ausgabe-Paaren (Trainingsdaten) und erlernt, wie diese miteinander in Beziehung stehen. Dieses Wissen wird dann verwendet, um neue Elemente in eine der Kategorien einzuordnen. Testdaten, deren Kategorisierung uns, jedoch nicht dem Modell, bekannt ist, dienen dazu, die Güte des erlernten Klassifikationsmodells zu bestimmen."
+        },
+        {
+          "type": "p",
+          "text": "Dasselbe Prinzip kommt auch bei neuronalen Netzwerken und anderen KI-Anwendungen zum Einsatz. Bei diesem Vorgehen kann es zu verschiedenen Problemen kommen, denn kein Modell ist perfekt. Je nach Trainingsdaten kann das Klassifikationsmodell bestimmte Eigenschaften der Trainingsdaten zu stark gewichten oder vernachlässigen, sodass keine allgemeinen Aussagen und damit keine korrekte Klassifikation unbekannter Elemente mehr möglich ist. Viele Trainingsdaten können helfen, diese Effekte zu verringern, führen allerdings nicht immer zu genaueren Ergebnissen, da zu viele Trainingsdaten auch eine Überanpassung zur Folge haben können. In diesem Fall lernt das KI-System die Trainingsdaten „auswendig“ und ist anschließend nicht mehr in der Lage, auf neue Daten zu verallgemeinern."
+        },
+        {
+          "type": "p",
+          "text": "Es bietet sich an, diese Aspekte von maschinellem Lernen im Rahmen der Aktivität zu thematisieren. Lassen Sie die Schülerinnen und Schüler bei der Anwendung ihrer Regelwerke in der Testphase Erklärungen geben, nach welchen Merkmalen sie die Äffchen eingeordnet haben, um herauszustellen, dass unterschiedliche Regelwerke verwendet werden. Gehen Sie anschließend darauf ein, dass ein Klassifikationsmodell voraussichtlich nie zu 100 % genau ist, sondern dass das Modell gewählt wird, das die Testdaten am besten einordnet. Lassen Sie die Schülerinnen und Schüler ihren eigenen „Lernprozess“ beschreiben und dann mit dem eines Computers vergleichen."
+        }
+      ]
+    }
+  ]
+}

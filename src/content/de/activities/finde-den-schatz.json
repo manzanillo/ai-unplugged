@@ -1,0 +1,511 @@
+{
+  "slug": "finde-den-schatz",
+  "title": "Finde den Schatz",
+  "subtitle": "Ein Agent im Labyrinth der Tiefsee – regelbasierte KI",
+  "teaser": "Wie findet ein Computer den Schatz, wenn er nur indirekte Hinweise erhält? Die Klasse löst ein Unterwasser-Labyrinth allein mit logischen Schlüssen.",
+  "audience": [
+    "Sekundarstufe I",
+    "Sekundarstufe II"
+  ],
+  "about": "Die Spielidee basiert auf dem Videospiel Hunt the Wumpus aus den 1970er Jahren, das auch im KI-Lehrbuch „Künstliche Intelligenz: Ein moderner Ansatz“ von Stuart Russell und Peter Norvig beschrieben wird. Ein Agent bewegt sich durch ein unbekanntes Labyrinth voller Gefahren. Aus indirekten Hinweisen muss er logische Regeln anwenden, um sichere Entscheidungen zu treffen und schließlich den Schatz zu finden. In dieser Aktivität ist das Prinzip kindgerecht in eine Unterwasserwelt übertragen.",
+  "ideas": [
+    "KI kann aus indirekten Hinweisen auf verborgene Zustände schließen.",
+    "Regelbasierte Systeme treffen Entscheidungen auf Grundlage fester logischer Regeln.",
+    "Wissen muss formal dargestellt werden, damit ein Computer es verarbeiten kann.",
+    "Symbolische Entscheidungsfindung ist ein Kernthema der wissensbasierten KI."
+  ],
+  "needs": [
+    "Druckvorlage „Finde den Schatz“ (Download unten)"
+  ],
+  "howto": "Die Schülerinnen und Schüler suchen sich einen Weg durch die Tiefsee, um den verborgenen Goldschatz zu finden. Unterwegs lauern Gefahren: Krokodile und gefährliche Tiefseestrudel. Wo sie sich verstecken, ist nicht sichtbar – doch durch logisches Schlussfolgern lassen sie sich umgehen. Grundlage dafür ist Wissen in Form von Regeln, die vorab bekannt sind. Ziel ist es, den Schatz zu erreichen, ohne auf ein Krokodil oder einen Strudel zu treffen – allein durch das Anwenden und geschickte Kombinieren dieser Regeln.",
+  "materials": {
+    "print": {
+      "label": "Druckmaterial „Finde den Schatz“"
+    }
+  },
+  "links": {
+    "online": "Online-Spiel „Finde den Schatz“",
+    "kiki": "Kiste 13 „Schatzjäger“ (KI in der Kiste)"
+  },
+  "sections": [
+    {
+      "id": "kontext",
+      "title": "Kontext",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wie kann ein Computer in einer unbekannten Umgebung sichere Entscheidungen treffen? Zu Beginn des Spiels liegen keine Informationen darüber vor, wo sich der Schatz, die Krokodile und die Strudel befinden. Verfügbar sind lediglich Hinweise auf bereits aufgedeckten Feldern: Grenzt ein Feld direkt an ein Krokodil, einen Strudel oder den Schatz, ist dort ein entsprechendes Hinweissymbol abgebildet. Diese Fakten werden mit einer Wissensbasis verknüpft, also mit vorab festgelegten Regeln wie „Wenn auf einem Feld kein Krokodil-Hinweis liegt, befindet sich auf keinem der angrenzenden Felder ein Krokodil“. Durch das schrittweise Anwenden und Kombinieren solcher Regeln lässt sich ableiten, welche Felder sicher sind – und so Feld für Feld ein gefahrloser Weg zum Schatz finden. Das System „weiß“ dabei nichts im menschlichen Sinne, sondern zieht ausschließlich logische Schlüsse aus Fakten und Regeln."
+        }
+      ]
+    },
+    {
+      "id": "ablauf",
+      "title": "Ablauf",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Zur Vorbereitung wird einer der drei Spielpläne ausgedruckt und jedes Feld mit der passenden grauen Abdeckkarte (A1 bis D4) verdeckt. Die Schülerinnen und Schüler arbeiten in Kleingruppen. Jede Gruppe erhält die neun Regelkarten, die gemeinsam die *Wissensbasis* bilden, sowie einen Satz kleiner Markierungskärtchen."
+        },
+        {
+          "type": "p",
+          "text": "Zu Beginn werden die Regeln der Wissensbasis gemeinsam besprochen. Sie lassen sich in drei Gruppen einteilen (Abb. 16)."
+        },
+        {
+          "type": "treasure-rules",
+          "number": 16,
+          "caption": "Die neun Regelkarten bilden die Wissensbasis",
+          "groups": [
+            {
+              "title": "Hinweisregeln",
+              "text": "„Direkt neben“ bedeutet waagrecht oder senkrecht angrenzend – nicht diagonal.",
+              "rules": [
+                {
+                  "kind": "hint",
+                  "objects": [
+                    "K"
+                  ],
+                  "title": "Regel Krokodil",
+                  "text": "Fischgräten liegen auf allen Feldern direkt neben einem Krokodil – und nur dort."
+                },
+                {
+                  "kind": "hint",
+                  "objects": [
+                    "S"
+                  ],
+                  "title": "Regel Strudel",
+                  "text": "Wellen liegen auf allen Feldern direkt neben einem Strudel – und nur dort."
+                },
+                {
+                  "kind": "hint",
+                  "objects": [
+                    "T"
+                  ],
+                  "title": "Regel Schatz",
+                  "text": "Goldglanz liegt auf allen Feldern direkt neben dem Schatz – und nur dort."
+                }
+              ]
+            },
+            {
+              "title": "Ausschlussregeln",
+              "rules": [
+                {
+                  "kind": "exclude",
+                  "objects": [
+                    "K",
+                    "T"
+                  ],
+                  "title": "Regel Kroko-Schatz",
+                  "text": "Krokodil und Schatz liegen nie auf demselben Feld."
+                },
+                {
+                  "kind": "exclude",
+                  "objects": [
+                    "S",
+                    "T"
+                  ],
+                  "title": "Regel Strudel-Schatz",
+                  "text": "Strudel und Schatz liegen nie auf demselben Feld."
+                },
+                {
+                  "kind": "exclude",
+                  "objects": [
+                    "K",
+                    "S"
+                  ],
+                  "title": "Regel Kroko-Strudel",
+                  "text": "Krokodil und Strudel liegen nie auf demselben Feld."
+                }
+              ]
+            },
+            {
+              "title": "Anzahlregeln",
+              "rules": [
+                {
+                  "kind": "count",
+                  "objects": [
+                    "K"
+                  ],
+                  "count": 1,
+                  "title": "Regel Kroko-Zahl",
+                  "text": "Auf dem Spielplan gibt es genau ein Krokodil."
+                },
+                {
+                  "kind": "count",
+                  "objects": [
+                    "S"
+                  ],
+                  "count": 2,
+                  "title": "Regel Strudel-Zahl",
+                  "text": "Auf dem Spielplan gibt es genau zwei Strudel."
+                },
+                {
+                  "kind": "count",
+                  "objects": [
+                    "T"
+                  ],
+                  "count": 1,
+                  "title": "Regel Schatz-Zahl",
+                  "text": "Auf dem Spielplan gibt es genau einen Schatz."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Abb. 17 zeigt einen der Spielpläne vollständig aufgedeckt. Gut zu erkennen ist, wie die Hinweisregeln umgesetzt sind: Rund um jedes Krokodil, jeden Strudel und den Schatz liegen die passenden Hinweise. Grenzt ein Feld an mehrere Objekte, sind dort auch mehrere Hinweise abgebildet."
+        },
+        {
+          "type": "treasure-board",
+          "number": 17,
+          "caption": "Spielplan 1 vollständig aufgedeckt – im Spiel sind zu Beginn alle Felder verdeckt",
+          "legend": true,
+          "cells": {
+            "D1": [
+              "k",
+              "s"
+            ],
+            "D2": [
+              "K"
+            ],
+            "D3": [
+              "t",
+              "k"
+            ],
+            "D4": [
+              "T"
+            ],
+            "C1": [
+              "S"
+            ],
+            "C2": [
+              "k",
+              "s"
+            ],
+            "C3": [
+              "s"
+            ],
+            "C4": [
+              "t"
+            ],
+            "B1": [
+              "s"
+            ],
+            "B2": [
+              "s"
+            ],
+            "B3": [
+              "S"
+            ],
+            "B4": [
+              "s"
+            ],
+            "A3": [
+              "s"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Das Spiel beginnt auf dem Feld A1, das immer gefahrlos ist. Dessen Abdeckkarte wird entfernt und die Hinweise auf dem Feld werden betrachtet. Anschließend wählen die Schülerinnen und Schüler ein verdecktes Feld, das an ein bereits aufgedecktes Feld angrenzt und das sie für sicher halten. Bevor sie es aufdecken, begründen sie ihre Entscheidung: Aus welchen Hinweisen auf den aufgedeckten Feldern und aus welchen Regeln der Wissensbasis folgt, dass sich dort weder ein Krokodil noch ein Strudel befindet? Erst danach wird die Abdeckkarte entfernt."
+        },
+        {
+          "type": "p",
+          "text": "Damit die Schülerinnen und Schüler den Überblick behalten, legen sie die kleinen Markierungskärtchen auf die verdeckten Felder. So halten sie fest, wo sich möglicherweise ein Krokodil, ein Strudel oder der Schatz befinden könnte und – mit den durchgestrichenen Kärtchen – wo dies bereits ausgeschlossen ist. Mit jedem aufgedeckten Feld kommen neue Hinweise hinzu, sodass sich Vermutungen bestätigen oder verwerfen lassen. Häufig ergibt sich eine sichere Schlussfolgerung erst aus der Kombination mehrerer Hinweise und Regeln, wie das Beispiel in Abb. 18 zeigt."
+        },
+        {
+          "type": "treasure-board",
+          "number": 18,
+          "caption": "Beispiel auf Spielplan 1: Erst zwei Hinweise zusammen mit der Regel Strudel zeigen, wo der Strudel liegt",
+          "cells": {
+            "D1": [
+              "k",
+              "s"
+            ],
+            "D2": [
+              "K"
+            ],
+            "D3": [
+              "t",
+              "k"
+            ],
+            "D4": [
+              "T"
+            ],
+            "C1": [
+              "S"
+            ],
+            "C2": [
+              "k",
+              "s"
+            ],
+            "C3": [
+              "s"
+            ],
+            "C4": [
+              "t"
+            ],
+            "B1": [
+              "s"
+            ],
+            "B2": [
+              "s"
+            ],
+            "B3": [
+              "S"
+            ],
+            "B4": [
+              "s"
+            ],
+            "A3": [
+              "s"
+            ]
+          },
+          "steps": [
+            {
+              "label": "Schritt 1",
+              "text": "A1 ist leer. Nach den Hinweisregeln liegt auf den Nachbarfeldern A2 und B1 weder ein Krokodil noch ein Strudel – beide Felder sind sicher.",
+              "uncovered": [
+                "A1"
+              ],
+              "markers": {
+                "A2": [
+                  "K-",
+                  "S-"
+                ],
+                "B1": [
+                  "K-",
+                  "S-"
+                ]
+              }
+            },
+            {
+              "label": "Schritt 2",
+              "text": "B1 zeigt Wellen. Nach der Regel Strudel liegt auf einem Nachbarfeld ein Strudel. A1 ist bereits aufgedeckt, also kommen nur C1 und B2 infrage.",
+              "uncovered": [
+                "A1",
+                "B1"
+              ],
+              "markers": {
+                "A2": [
+                  "K-",
+                  "S-"
+                ],
+                "C1": [
+                  "S?"
+                ],
+                "B2": [
+                  "S?"
+                ]
+              }
+            },
+            {
+              "label": "Schritt 3",
+              "text": "A2 ist leer, also liegt auf B2 kein Strudel. Zusammen mit Schritt 2 folgt: Auf C1 liegt ein Strudel – dieses Feld darf nicht aufgedeckt werden.",
+              "uncovered": [
+                "A1",
+                "B1",
+                "A2"
+              ],
+              "markers": {
+                "C1": [
+                  "S"
+                ],
+                "B2": [
+                  "K-",
+                  "S-"
+                ],
+                "A3": [
+                  "K-",
+                  "S-"
+                ]
+              },
+              "highlight": [
+                "C1"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Das Spiel gibt es auch als [Online-Version](activity:finde-den-schatz/spiel). Sie eignet sich zur Einführung am Whiteboard, zur Vertiefung in Einzel- oder Partnerarbeit und meldet nach jedem Zug zurück, ob sich das gewählte Feld mit den bisherigen Hinweisen und der Wissensbasis sicher ableiten ließ."
+        },
+        {
+          "type": "figure",
+          "number": 19,
+          "src": "/images/activities/finde-den-schatz/aufbau.jpg",
+          "alt": "Spielplan mit teilweise aufgedeckten Feldern, daneben Regelkarten, Markierungskärtchen und Karten, auf denen Schlussfolgerungen festgehalten werden",
+          "caption": "Spielaufbau im Einsatz: Spielplan, Wissensbasis (Regelkarten) und Markierungskärtchen",
+          "size": "l"
+        },
+        {
+          "type": "p",
+          "text": "Das Spiel ist gewonnen, sobald der Schatz aufgedeckt wird. Wird dagegen ein Feld mit einem Krokodil oder einem Strudel aufgedeckt, ist das Spiel verloren."
+        },
+        {
+          "type": "p",
+          "text": "In der anschließenden Reflexion wird thematisiert, dass sich aus den vorliegenden Fakten nicht in jeder Spielsituation eindeutig ableiten lässt, ob ein Feld sicher ist. Dann reicht das vorhandene Wissen für eine begründete Entscheidung nicht aus, und es muss entweder ein Risiko eingegangen oder auf anderem Weg weitere Information gewonnen werden. Übertragen auf KI-Systeme zeigt sich: Ein wissensbasiertes System kann nur Schlüsse ziehen, die sich aus seinen Fakten und Regeln ergeben."
+        }
+      ]
+    },
+    {
+      "id": "hintergrund",
+      "title": "Hintergrund",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Das Spiel gehört zur wissensbasierten KI. Fakten über die aktuelle Situation und Regeln in der Form „wenn … dann“ werden verknüpft, um neue Schlüsse zu ziehen. Im Gegensatz zur lernenden KI ist das Regelwissen hier explizit vorgegeben, ähnlich wie bei den Expertensystemen aus der Aktivität [Back to the Roots](activity:back-to-the-roots)."
+        },
+        {
+          "type": "p",
+          "text": "Die Aktivität zeigt damit, wie wichtig eine klare Darstellung von Wissen ist, und dass ein System nur so gut schlussfolgern kann, wie die Regeln, die man ihm vorgibt."
+        }
+      ]
+    }
+  ],
+  "game": {
+    "cta": "Online spielen",
+    "kicker": "Online-Spiel",
+    "title": "Finde den Schatz – Online-Spiel",
+    "back": "Zur Aktivität",
+    "lead": "Decke Feld für Feld auf und finde den Goldschatz, ohne auf ein Krokodil oder einen Strudel zu treffen. Begründe jeden Zug mit den Hinweisen auf den aufgedeckten Feldern und den Regeln der Wissensbasis.",
+    "plans": [
+      {
+        "id": "plan-1",
+        "label": "Spielplan 1 (Druckvorlage)",
+        "objects": {
+          "K": [
+            "D2"
+          ],
+          "S": [
+            "C1",
+            "B3"
+          ],
+          "T": [
+            "D4"
+          ]
+        }
+      },
+      {
+        "id": "plan-2",
+        "label": "Spielplan 2 (Druckvorlage)",
+        "objects": {
+          "K": [
+            "C2"
+          ],
+          "S": [
+            "C3",
+            "A4"
+          ],
+          "T": [
+            "D2"
+          ]
+        }
+      },
+      {
+        "id": "plan-3",
+        "label": "Spielplan 3 (Druckvorlage)",
+        "objects": {
+          "K": [
+            "C1"
+          ],
+          "S": [
+            "C3",
+            "A3"
+          ],
+          "T": [
+            "B4"
+          ]
+        }
+      }
+    ],
+    "status": {
+      "place": "Tippe auf ein verdecktes Feld, um das Kärtchen hinzulegen oder wieder wegzunehmen. Mit Esc oder einem erneuten Klick auf das Kärtchen beendest du das Legen.",
+      "end": "Alle Felder sind jetzt aufgedeckt. Hell dargestellt sind die Felder, die im Spiel verdeckt geblieben sind."
+    },
+    "stats": {
+      "title": "Spielstand",
+      "moves": "Aufgedeckt",
+      "deduced": "Davon sicher ableitbar"
+    },
+    "actions": {
+      "tip": "Tipp",
+      "again": "Nochmal von vorn",
+      "new": "Neues Spiel"
+    },
+    "plan": {
+      "label": "Spielplan",
+      "random": "Zufälliger Spielplan"
+    },
+    "log": {
+      "title": "Protokoll",
+      "empty": "keine Hinweise",
+      "start": "Startfeld",
+      "safe": "ableitbar",
+      "open": "nicht ableitbar",
+      "fatal": "Gefahr!"
+    },
+    "won": {
+      "title": "Schatz gefunden!",
+      "text": "Du hast {n} Felder aufgedeckt.",
+      "perfect": "Jeder Zug ließ sich logisch begründen – genau so arbeitet ein wissensbasiertes System.",
+      "openOne": "Ein Feld davon ließ sich beim Aufdecken noch nicht sicher ableiten. Schaffst du es auch so, dass jeder Zug sicher ableitbar ist?",
+      "open": "{n} Felder davon ließen sich beim Aufdecken noch nicht sicher ableiten. Schaffst du es auch so, dass jeder Zug sicher ableitbar ist?"
+    },
+    "lost": {
+      "K": "Oh nein – auf {coord} lag ein Krokodil!",
+      "S": "Oh nein – auf {coord} lag ein Strudel!",
+      "derivable": "Aus den bisherigen Hinweisen und der Wissensbasis hätte sich ableiten lassen, dass dieses Feld gefährlich ist.",
+      "risk": "Mit den bisherigen Hinweisen ließ sich nicht sicher ableiten, ob dieses Feld gefährlich ist – der Zug war ein Risiko."
+    },
+    "rules": {
+      "title": "Wissensbasis",
+      "intro": "Diese Regeln gelten für jeden Spielplan. Mehr zur Aktivität, zum Einsatz im Unterricht und zum Hintergrund findest du auf der [Aktivitätsseite](activity:finde-den-schatz)."
+    },
+    "howto": [
+      "Das Startfeld A1 ist bereits aufgedeckt und immer gefahrlos.",
+      "Aufdecken kannst du nur Felder, die waagrecht oder senkrecht an ein aufgedecktes Feld grenzen.",
+      "Leite aus den Hinweisen und den Regeln ab, welche Felder sicher sind – und welche du besser meidest.",
+      "Wähle einen Spielmodus: ganz ohne Kärtchen (A), mit automatischen Hinweiskärtchen (B) oder so, dass du jedes Feld erst aufdecken darfst, wenn du darauf beide Gefahren mit Kärtchen ausgeschlossen hast (C).",
+      "Gewonnen hast du, sobald du den Schatz aufdeckst. Ein Krokodil oder ein Strudel beendet das Spiel."
+    ],
+    "mode": {
+      "title": "Spielmodus"
+    },
+    "modes": {
+      "a": {
+        "title": "Nur aufdecken",
+        "text": "Ohne Kärtchen: Alle Hinweise und Schlussfolgerungen musst du dir selbst merken.",
+        "status": "Wähle ein verdecktes Feld, das an ein aufgedecktes Feld grenzt, und decke es auf."
+      },
+      "b": {
+        "title": "Mit Hinweiskärtchen",
+        "text": "Neben jedem Hinweis erscheinen automatisch ?-Kärtchen. Du legst Kärtchen für sicher erkannte Krokodile und Strudel – oder schließt sie mit den X-Kärtchen aus.",
+        "status": "Decke ein angrenzendes Feld auf oder halte mit den Kärtchen fest, wo sicher ein Krokodil oder Strudel liegt – und wo nicht."
+      },
+      "c": {
+        "title": "Erst beweisen, dann aufdecken",
+        "text": "Wie bei B erscheinen ?-Kärtchen automatisch. Ein Feld lässt sich aber erst aufdecken, wenn darauf beide Gefahren mit „kein Krokodil“ und „kein Strudel“ ausgeschlossen sind.",
+        "status": "Schließe auf einem angrenzenden Feld beide Gefahren aus – erst wenn „kein Krokodil“ und „kein Strudel“ darauf liegen, lässt es sich aufdecken."
+      }
+    },
+    "tray": {
+      "title": "Kärtchen",
+      "labels": {
+        "K": "Sicher ein Krokodil",
+        "S": "Sicher ein Strudel",
+        "K-": "Kein Krokodil",
+        "S-": "Kein Strudel"
+      },
+      "hintPointer": "Ziehe ein Kärtchen auf ein verdecktes Feld. Zum Wegnehmen ziehst du es wieder vom Spielfeld herunter.",
+      "hintTouch": "Tippe ein Kärtchen an und dann auf ein verdecktes Feld. Ein zweites Tippen auf das Feld nimmt das Kärtchen wieder weg."
+    },
+    "notice": {
+      "safe": "{coord} ließ sich mit den bisherigen Hinweisen und der Wissensbasis als sicher ableiten.",
+      "tip": "Tipp: {coord} lässt sich mit den bisherigen Hinweisen als sicher ableiten. Findest du die Begründung?",
+      "tipNone": "Mit den bisherigen Hinweisen lässt sich kein weiteres Feld sicher ableiten.",
+      "blocked": "Auf {coord} liegt ein Kärtchen für ein Krokodil oder einen Strudel. Nimm es zuerst weg, wenn du das Feld aufdecken willst.",
+      "open": "{coord} ließ sich mit den bisherigen Hinweisen noch nicht sicher ableiten."
+    }
+  }
+}

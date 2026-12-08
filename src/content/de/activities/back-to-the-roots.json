@@ -1,0 +1,129 @@
+{
+  "slug": "back-to-the-roots",
+  "title": "Back to the Roots",
+  "subtitle": "Krokodil-Schach und klassische KI",
+  "teaser": "Dasselbe Mini-Schach – aber diesmal folgt der Computer festen Regeln. Wo liegt der Unterschied zwischen lernender und klassischer KI?",
+  "audience": ["Sekundarstufe I", "Sekundarstufe II"],
+  "about": "Die bisherigen Übungen beschäftigen sich intensiv mit lernenden KI-Systemen. Das ist jedoch nicht alles, was die KI zu bieten hat: Die Ursprünge der KI liegen in der Logik und der Idee, Wissen mathematisch zu formalisieren und es auf diese Weise für Maschinen zugänglich zu machen. Welche Unterschiede es zwischen lernender KI und klassischen Ansätzen gibt und wo die Grenzen der Systeme liegen, wird in dieser Aktivität aufgezeigt. Dazu wird die vorangehende Reinforcement-Learning-Aktivität mit einem Expertensystem umgesetzt und so die stark unterschiedlichen Herangehensweisen verdeutlicht.",
+  "ideas": [
+    "Wissen muss formal darstellbar sein, um maschinell verarbeitet werden zu können.",
+    "Expertensysteme können Regeln und Fakten kombinieren, um neues Wissen zu generieren.",
+    "Solche KI-Systeme treffen keine selbständigen Entscheidungen, sondern arbeiten nach den Regeln der Logik.",
+    "KI-Systeme verfügen über Verarbeitungsmechanismen zum automatischen Schließen aus vorhandenem Wissen."
+  ],
+  "needs": [
+    "Pro Schülerpaar: 1 „Mini-Schach“-Feld, 3 Äffchen- und 3 Krokodil-Karten, 1 Übersicht über Regeln für den nächsten Zug"
+  ],
+  "howto": "Wie in der Aktivität Reinforcement Learning spielen je zwei Schülerinnen bzw. Schüler eine Partie „Mini-Schach“ gegeneinander. Dabei übernimmt eine Schülerin bzw. ein Schüler die Rolle eines „Papier“-Computers. Wird die Aktivität, wie von uns empfohlen, direkt mit der vorangehenden Reinforcement-Learning-Version kombiniert, bietet es sich an, dass ein Rollentausch stattfindet. Anstatt seine Züge zufällig zu wählen, arbeitet der Computer nun jedoch nach vorgegebenen Regeln, die als Kopie zur Verfügung gestellt werden.",
+  "materials": {
+    "board": { "label": "Spielfeld und Spielfiguren" },
+    "rules": { "label": "Regeln für die Züge des Computers" }
+  },
+  "links": {
+    "online": "Online-Version „Schlag die Roboter“"
+  },
+  "sections": [
+    {
+      "id": "kontext",
+      "title": "Kontext",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wie kann man einen Computer so programmieren, dass er Brett- oder Videospiele spielen kann? Computer können die Regeln eines Spiels nur „verstehen“ und entsprechend handeln, wenn diese so dargestellt sind, dass ein Computer sie auch verarbeiten kann. Wissen muss daher für die maschinelle Verarbeitung formal repräsentiert werden (z. B. durch mathematische Terme). Dann kann der Computer es mit Hilfe von Logik auswerten und seine Handlungen daraus ableiten. KI-Systeme sind also gar nicht wirklich intelligent, sondern nutzen geschickt verschiedene Möglichkeiten, aus vorhandenem Wissen ihr Verhalten abzuleiten."
+        }
+      ]
+    },
+    {
+      "id": "ablauf",
+      "title": "Ablauf",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Das Spiel folgt einfachen Schachregeln und hat dieselben Grundbedingungen wie in der Aktivität [Reinforcement Learning](activity:reinforcement-learning): Jede Spielfigur bewegt sich wie ein Bauer, d. h. sie kann nur vorwärts gehen und gegnerische Figuren nur diagonal schlagen. Eine Schülerin bzw. ein Schüler übernimmt die Äffchen und agiert als menschliche Spielerin bzw. menschlicher Spieler. Eine andere Schülerin bzw. ein anderer Schüler übernimmt die Rolle des Computers in Form der Krokodile."
+        },
+        {
+          "type": "figure",
+          "number": 12,
+          "src": "/images/activities/reinforcement-learning/abb9-spielfeld.png",
+          "alt": "3×3-Spielfeld mit drei Äffchen in der oberen und drei Krokodilen in der unteren Reihe",
+          "caption": "Spielfeld vor Spielbeginn",
+          "size": "s"
+        },
+        {
+          "type": "p",
+          "text": "Eine Seite hat gewonnen, wenn sie es schafft"
+        },
+        {
+          "type": "list",
+          "items": [
+            "eine eigene Spielfigur ans andere Ende des Spielfeldes zu führen.",
+            "alle gegnerischen Figuren zu schlagen.",
+            "dafür zu sorgen, dass der Gegner in der nächsten Runde keinen Spielzug mehr ausführen kann."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Zur Vorbereitung wird der Spielerin bzw. dem Spieler, der die Krokodile übernimmt, ein Ausdruck der Regeln für die Züge des Computers ausgehändigt, diese ersetzen die Zugmöglichkeiten und Tokens aus der Aktivität *Reinforcement Learning*. Die menschliche Spielerin bzw. der menschliche Spieler beginnt. Sie bzw. er kann sich frei gemäß der Spielregeln bewegen. Danach sind die Krokodile an der Reihe. Die Spielerin oder der Spieler vergleicht das aktuelle Spielfeld mit der Regeltabelle und wählt die passende Spielsituation aus den 10 Möglichkeiten aus, dabei sind symmetrische Spielsituationen nicht doppelt aufgeführt. Dann führt sie oder er den Zug aus, welchen die Regel vorgibt."
+        },
+        {
+          "type": "figure",
+          "number": 13,
+          "src": "/images/activities/reinforcement-learning/abb10-pfeil.png",
+          "alt": "Ein Krokodil zieht entlang eines roten Pfeils ein Feld nach vorn",
+          "caption": "Krokodil wird entlang des roten Pfeils bewegt",
+          "size": "xs"
+        },
+        {
+          "type": "p",
+          "text": "Dieses Vorgehen wird solange wiederholt, bis eine Siegerin bzw. ein Sieger feststeht. Es können mehrere Runden gespielt werden, um zu überprüfen, ob der Computer mit Hilfe seiner Regeln immer in der Lage ist zu gewinnen."
+        },
+        {
+          "type": "p",
+          "text": "Präsentieren Sie den Schülerinnen und Schülern im Anschluss die erweiterte Version des Krokodil-Schachspiels mit 4×4 Feldern. Thematisieren Sie, dass die Regeln, über die der Computer verfügt, nun nicht mehr ausreichen. Lassen Sie die Schülerinnen und Schüler einen Vergleich zur Variante des Mini-Schachs aus der Aktivität *Reinforcement Learning* ziehen, in welcher der Computer lernt: Auch hier reicht das „Wissen“ des Computers nicht mehr aus. Somit kommen beide Systeme hier an ihre Grenzen."
+        },
+        {
+          "type": "p",
+          "text": "Die Schülerinnen und Schüler überlegen nun, welche Vorgänge notwendig sind, um das „Wissen“ des Computers an die 4×4-Version des Spiels anzupassen. Sie erkennen, dass der regelbasierte Computer vom Menschen durch das Hinzufügen neuer Regeln für den optimalen Zug manuell angepasst werden muss, während das lernende System auf dieselbe Weise wie in der vorangehenden Aktivität, also durch die Bewertung von zufälligem Verhalten, auch die optimalen Verhaltensweisen für das 4×4-Spielfeld erlernen kann, sobald alle neuen Zugmöglichkeiten ergänzt wurden. Das lernende System benötigt somit eine neue Trainingsphase, in der das Wissen für das erweiterte Spiel implizit erworben wird, während die neuen Regeln im regelbasierten Expertensystem explizit hinzugefügt werden müssen. Hierbei hat der Mensch die Aufgabe, zunächst selbst den idealen Spielzug für jede Spielsituation aus allen möglichen Zügen zu ermitteln und anschließend alle Regeln umfassend und vollständig zu formalisieren. Dies entfällt beim lernenden System."
+        },
+        {
+          "type": "p",
+          "text": "Diese explizite formale Darstellung von Regeln, die das Vorgehen des Systems steuern, ist jedoch bei komplexen und mehrschrittigen Problemen kaum oder gar nicht mehr umfassend möglich. Lernende KI-Systeme bieten hier gegenüber Expertensystemen den großen Vorteil, dass sie derartige Vorgehensweisen „selbständig“ ermitteln können und sogar Zusammenhänge zwischen Daten ermitteln können, die für den Menschen nicht sichtbar sind, z. B. weil dazu die Betrachtung von vielen tausend Datensätzen notwendig ist."
+        }
+      ]
+    },
+    {
+      "id": "hintergrund",
+      "title": "Hintergrund",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Logik und Wissensverarbeitung spielen in vielen Bereichen der Informatik eine Rolle und sind darüber hinaus Kernthemen der künstlichen Intelligenz. Da die natürliche Sprache mehrdeutig und zu vielfältig ist, um Wissen für die Verarbeitung durch Maschinen zugänglich zu machen, kommt der Frage nach der für Maschinen bestmöglichen Repräsentation von Wissen seit den Anfängen der KI eine entscheidende Bedeutung zu."
+        },
+        {
+          "type": "p",
+          "text": "Ansätze dieser „klassischen“ KI setzten hier auf symbolische Wissensrepräsentation, also die explizite Darstellung von Wissen in Computersystemen beispielsweise mit Hilfe von Logik. Diese ermöglicht die eindeutige, einheitliche und präzise Darstellung von Wissen, welche für die Verarbeitung durch einen Computer notwendig ist. Entsprechende Darstellungsweisen kommen z. B. in regelbasierten Expertensystemen zum Einsatz, die in kommerziellen Anwendungen heutzutage immer noch eine Rolle spielen. In solchen Systemen werden aus logischen Aussagen, die Fakten und Regelwissen repräsentieren, automatisch Schlüsse gezogen, wie der Computer handeln muss. Im Falle unserer Aktivität entsprechen die Fakten der aktuellen Spielsituation und das Regelwissen den Anweisungen, welcher Zug durchzuführen ist."
+        },
+        {
+          "type": "p",
+          "text": "Die Faktenbasis stellt gültige Aussagen dar. Eine Menge von Regeln, die in „wenn … dann“-Form repräsentiert sind, formt die Regelbasis. Formal kann diese „wenn … dann“-Form beispielsweise durch Aussagenlogik dargestellt werden. Ein Kontrollsystem wählt basierend auf der Faktenlage geeignete Regeln aus, bewertet sie und handelt entsprechend. In komplexen Expertensystemen können die aus Regeln gezogenen Schlussfolgerungen auch wieder als Eingabefakten für weitere Regeln dienen und tragen so zur Erweiterung der Faktenbasis bei."
+        },
+        {
+          "type": "p",
+          "text": "Die Aufgabe des Kontrollsystems wird in dieser Aktivität von der Schülerin bzw. dem Schüler übernommen, der die Rolle des Computers innehat. Mit Hilfe der Spielzug-Vorgaben, welche die Regelbasis darstellen, muss sie oder er aus der aktuellen Spielsituation den nächsten Zug schließen. In einem regelbasierten System wird diese Vorgehensweise als datengetrieben bzw. als Vorwärtsverkettung bezeichnet, da auf Grundlage von Fakten versucht wird, ein noch unbekanntes Ziel zu erreichen. Im Gegensatz dazu steht die Rückwärtsverkettung, die versucht, eine getroffene Hypothese zu beweisen. In diesem Fall würden wir das Spiel quasi „rückwärts“ spielen und versuchen, von einer Spielsituation aus, in der der Computer gewonnen hat, die für diesen Gewinn notwendigen Züge abzuleiten."
+        },
+        {
+          "type": "figure",
+          "number": 14,
+          "src": "/images/activities/back-to-the-roots/abb14-aufbau.jpg",
+          "alt": "Spielaufbau: Mini-Schach-Feld mit Figuren neben dem ausgedruckten Regelblatt für den Computer",
+          "caption": "Spielaufbau: Die Regeln für die Person, die den Computer übernimmt, sind klar definiert",
+          "size": "l"
+        },
+        {
+          "type": "p",
+          "text": "Auch das maschinelle Lernen, das heutzutage die dominante Methode im Bereich der künstlichen Intelligenz darstellt und in vielen Bereichen Expertensysteme und andere klassische KI-Anwendungen bereits ersetzt hat, kommt nicht ohne Wissensrepräsentation aus. In Technologien wie den neuronalen Netzen erfolgt diese jedoch implizit, sodass hier auch von sub-symbolischen Systemen gesprochen wird: Es wird ein systematisches Verhalten antrainiert und somit eine Art implizites Wissen über zugrunde liegende Zusammenhänge erworben. Einblicke in den konkreten Lösungsweg sind in diesen Netzen allerdings nur schwer möglich, da allgemeine, den Daten zugrunde liegende Regeln im neuronalen Netz auch nur indirekt, beispielsweise durch Kantengewichte und Aktivierungsschwellenwerte der Neuronen, repräsentiert werden. Mehr zu neuronalen Netzen finden Sie auch in der Aktivität [#deeplearning](activity:deeplearning). CS4FN bietet zudem eine weitere Aktivität, die ein Expertensystem für Tic Tac Toe unplugged modelliert."
+        }
+      ]
+    }
+  ]
+}

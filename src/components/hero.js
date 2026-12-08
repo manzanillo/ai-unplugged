@@ -1,105 +1,38 @@
 import React from "react"
-import PropTypes from "prop-types"
+import { withPrefix } from "gatsby"
 
-import headerImage from "../images/header.png"
-import mainImage from "../images/main.jpg"
-import Paper from "../components/paper"
+import Triangles from "./triangles"
+import languages from "../data/languages.json"
+import { useI18n } from "./i18n"
 
-const Header = ({ siteTitle }) => (
-  <div
-    style={{
-      display: "flex",
-      alignItems: "center",
-      flexDirection: "column",
-      padding: "6rem 1rem",
-    }}
-  >
-    <div
-      style={{
-        backgroundImage: `url(${headerImage})`,
-        position: "absolute",
-        top: 0,
-        zIndex: -5,
-        height: "100vh",
-        width: "100vw",
-        opacity: 0.5,
-      }}
-    />
-    <Paper>
-      <h1 style={{ textAlign: "center" }}>AI Unplugged</h1>
-      <p style={{ textAlign: "center" }}>
-        Activities and teaching material on artificial intelligence. Download
-        the brochure in German, English, French, Indonesian, Korean, Spanish, Swedish, or Portuguese (BR).
-      </p>
-      <div style={{ textAlign: "center" }}>
-        <button
-          style={{ margin: "1em" }}
-          onClick={() => (window.location.href = "german.pdf")}
-        >
-          German
-        </button>
-        <button
-          style={{ margin: "1em" }}
-          onClick={() => (window.location.href = "english.pdf")}
-        >
-          English
-        </button>
-        <button
-          style={{ margin: "1em" }}
-          onClick={() => (window.location.href = "korean.pdf")}
-        >
-          Korean
-        </button>
-        <button
-          style={{ margin: "1em" }}
-          onClick={() => (window.location.href = "portuguese.pdf")}
-        >
-          Portuguese
-        </button>
-        <button
-          style={{ margin: "1em" }}
-          onClick={() => (window.location.href = "espanol.pdf")}
-        >
-          Spanish
-        </button>
-        <button
-          style={{ margin: "1em" }}
-          onClick={() => (window.location.href = "swedish.pdf")}
-        >
-          Swedish
-        </button>
-        <button
-          style={{ margin: "1em" }}
-          onClick={() => (window.location.href = "francais.pdf")}
-        >
-          French
-        </button>
-        <button
-          style={{ margin: "1em" }}
-          onClick={() => (window.location.href = "indonesian.pdf")}
-        >
-          Indonesian
-        </button>
-                <button
-          style={{ margin: "1em" }}
-          onClick={() => (window.location.href = "chinese.pdf")}
-        >
-          Chinese
-        </button>
+const Hero = () => {
+  const { lang, site } = useI18n()
+  const t = site.home
+  const brochure = languages.find((l) => l.code === lang).brochure
+
+  return (
+    <section className="hero">
+      <Triangles />
+      <div className="container">
+        <p className="eyebrow">{t.eyebrow}</p>
+        <h1 className="brand">AI Unplugged</h1>
+        <p className="tagline">{t.tagline}</p>
+        <p className="lead">{t.lead}</p>
+        <div className="hero-actions">
+          <a className="button" href="#aktivitaeten">
+            {t.ctaActivities}
+          </a>
+          <a
+            className="button button-ghost"
+            href={withPrefix(`/${brochure}`)}
+            download
+          >
+            {t.ctaBrochure}
+          </a>
+        </div>
       </div>
-      <div style={{ margin: 60, position: "relative" }}>
-        <img src={mainImage} alt="Activity 1 - Example use" />
-      </div>
-    </Paper>
-  </div>
-)
-
-Header.propTypes = {
-  siteTitle: PropTypes.string,
+    </section>
+  )
 }
 
-Header.defaultProps = {
-  siteTitle: ``,
-}
-
-export default Header
+export default Hero

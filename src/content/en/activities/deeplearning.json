@@ -1,0 +1,183 @@
+{
+  "slug": "deeplearning",
+  "title": "#deeplearning",
+  "subtitle": "Image recognition with neural networks",
+  "teaser": "How does a computer recognize whether a photo shows a cat? In groups of three, the class re-enacts a neural network – layer by layer.",
+  "audience": [
+    "Lower secondary",
+    "Upper secondary"
+  ],
+  "about": "How can a computer “recognize” things? How does a computer decide whether a photo shows a cat? How can it distinguish buildings from people? Recognizing objects based on their shape or appearance is very easy for people. For a computer – which, for example, has to recognize the objects in its environment in a self-driving car – this is a complex task. In this activity, students have the opportunity to find out how computers recognize the content of images.",
+  "ideas": [
+    "Neural networks assign inputs to specific outputs: raw data, such as images, are classified, for example, by assigning terms to the objects in the image.",
+    "Neural networks consist of different abstraction layers that identify increasingly complex features.",
+    "The classes of objects to be recognized must already be known to the AI system."
+  ],
+  "needs": [
+    "Photo cards of houses, cats and cars for each group"
+  ],
+  "howto": "The students recreate the image recognition process of a (simplified) neural network. They take on the roles of the different layers within such a network. They extract features from a photograph and classify the image. In doing so, they recognize the limits of the system and consider which modifications to the network are necessary to achieve better results.",
+  "materials": {
+    "photo-cards": {
+      "label": "Photo cards"
+    }
+  },
+  "links": {},
+  "sections": [
+    {
+      "id": "context",
+      "title": "Context",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As humans, we rely heavily on what we see. If we see a cat, we know immediately that it is a cat; if we see a dog, we recognize it at once. A computer, on the other hand, can’t detect this as easily, but it can learn it – just like we did in infancy. To do so, the computer is shown a lot of pictures of dogs, but also of other animals. With this information, it learns by itself which patterns in an image can be used to distinguish a dog from a cat. Properly trained, the computer can not only label images automatically, but also detect skin cancer or – built into a car – react to obstacles on the road."
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "title": "Activity Description",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start by discussing how a computer might recognize the contents of an image. Answers will often refer to defined rules or a comparison with an image database, but nowadays computers do it differently."
+        },
+        {
+          "type": "p",
+          "text": "Divide the students into groups of three; each group receives a stack of photo cards. In every group there are three roles, each representing one layer of a neural network (see Fig. 4). The tasks of the roles are the following:"
+        },
+        {
+          "type": "roles",
+          "items": [
+            {
+              "label": "A",
+              "text": "picks an image from the stack of photo cards (B and C should not see the image!), creates two different sketches of it (30 seconds each) and passes them on to B. It is important that C does not see the sketches."
+            },
+            {
+              "label": "B",
+              "text": "receives the sketches from A and checks whether rectangular shapes, triangular shapes or round shapes are included. Then B passes the collected information on to C."
+            },
+            {
+              "label": "C",
+              "text": "evaluates the information received using the following table and announces whether the original picture is a house, a car or a cat."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Rectangular shape?",
+            "Triangular shape?",
+            "Round shape?"
+          ],
+          "rows": [
+            [
+              "House",
+              "Yes",
+              "Yes",
+              "No"
+            ],
+            [
+              "Car",
+              "Yes",
+              "No",
+              "Yes"
+            ],
+            [
+              "Cat",
+              "No",
+              "Yes",
+              "Yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Finally, A determines whether the solution is correct."
+        },
+        {
+          "type": "figure",
+          "number": 4,
+          "src": "/images/activities/deeplearning/abb4-rollen-en.png",
+          "alt": "Process with three children: A sketches a photo of a cat, B checks the sketches for shapes, C says “Cat”",
+          "caption": "The students’ roles",
+          "size": "l"
+        },
+        {
+          "type": "p",
+          "text": "Let the students try the game in different roles. It is also possible to have a role played by two students or to explicitly assign each role to three students, who each represent a neuron (i.e. a node in the layer) and no longer a whole layer."
+        },
+        {
+          "type": "p",
+          "text": "After a short trial, hand out some images to the groups that either do not fit into the categories the network can recognize or have features that do not allow a clear classification. For example, a picture of a dog is not correctly recognized by the network – simply because the network does not know the category “dog”. Based on this finding, the students now consider how the network can be changed and expanded to recognize dogs or other objects in the future."
+        },
+        {
+          "type": "p",
+          "text": "First of all, a new output category must be introduced. At the same time, however, the number of characteristics identified by the network is no longer sufficient. Consequently, either further characteristics must be added that allow the categories to be distinguished, or several characteristics must be combined to form a more complex pattern. This merging ultimately corresponds to adding further layers to the neural network. Fig. 6, for example, can help students understand how simple features are combined into more complex patterns."
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When it is difficult to translate a given problem into logical rules, artificial neural networks are often used. Typical examples include understanding texts or recognizing objects in images. The design idea for artificial neural networks originates from neurobiology and is based on the structure of the human brain. Analogous to a human nerve cell, which processes various stimuli and transmits an impulse, an artificial neuron also processes various inputs and can transmit a signal. A weight is assigned to the input edges, i.e. they have a varying influence on the output of the neuron. An artificial neuron is thus loosely modelled on a human neuron, but functions more like a simple calculator: it multiplies the edge weights and input values, adds them up and passes on a result."
+        },
+        {
+          "type": "p",
+          "text": "Just like in the human nervous system, many artificial neurons are connected and form a network in this way. The neurons are organized in layers. Depending on the complexity of a problem, a network can consist of two or more layers. In the initial situation of this activity, there are three. If a network has further layers between the input and the output layer, this is called *deep learning*."
+        },
+        {
+          "type": "figure",
+          "number": 5,
+          "src": "/images/activities/deeplearning/abb5-netze.png",
+          "alt": "Two neural networks: on the left a simple network with two layers, on the right a deeper network with an additional hidden layer",
+          "caption": "Examples of artificial neural networks. Left: simple network, right: “deeper” network",
+          "size": "m"
+        },
+        {
+          "type": "p",
+          "text": "In practice, image recognition and classification usually work by means of so-called *convolutional neural networks*, which are specialized in recognizing patterns and are therefore very suitable for classifying images. This type of neural network is characterized by the fact that it uses so-called *convolutions* to extract characteristics and patterns from input data. Nowadays, these networks can classify images faster than humans."
+        },
+        {
+          "type": "figure",
+          "number": 6,
+          "src": "/images/activities/deeplearning/abb6-ebenen-en.jpg",
+          "alt": "Three groups of images: simple edges and shapes, more complex shapes such as tyres or ears, whole objects such as houses and cats",
+          "caption": "Neural networks identify increasingly complex features across several layers",
+          "size": "l"
+        },
+        {
+          "type": "p",
+          "text": "How exactly does this work? Digital photos are composed of small colour elements – pixels – arranged in a grid. Each pixel has a certain colour value. For the computer, unlike for humans, photos are initially just numerical values. Networks for image recognition first try to recognize simple features. For this purpose, filters are placed over the image. This is similar to what we do in photo editing programs, for example when we apply a high-pass filter (see Fig. 7). Ultimately, this is a mathematical calculation that takes several pixels and combines them with a filter into a new pixel. Depending on the filter, it can be detected, for instance, that pixels with similar brightness values can be joined to form edges. On a subsequent level, features such as horizontal and vertical lines, circles or corners are extracted. Common image editing programs such as Gimp allow entering such filters as a matrix – a good way to explore their effects yourself."
+        },
+        {
+          "type": "gallery",
+          "number": 7,
+          "caption": "Applying a filter",
+          "items": [
+            {
+              "src": "/images/activities/deeplearning/abb7-original.jpg",
+              "alt": "Photo of a VW bus under palm trees"
+            },
+            {
+              "src": "/images/activities/deeplearning/abb7-filter.jpg",
+              "alt": "The same photo after applying a high-pass filter: only the edges are visible"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In the game, the drawings made by the students also serve as filters, as they extract the central elements of the object depicted in the photo. The sketches are then used to identify geometric shapes in the pictures. However, using only three features is a great simplification compared to a real neural network, which has several million neurons in a multitude of layers. On the first levels of a neural network, there is a multitude of simple and rather geometric filters. The patterns recognized there are then (again by applying filters) combined into more complex patterns. On “deeper levels”, not only corners and edges can be recognized, but also parts of objects, like eyes or fur, and finally even complete objects, like dogs or cats. During processing, (superfluous) information is repeatedly discarded, since, for example, the exact position of a diagonal line in an image is of little interest for recognizing an object in many cases. In the end, a probability value indicates how likely it is that an image belongs to a specific category."
+        },
+        {
+          "type": "p",
+          "text": "However, a neural network cannot easily recognize the content of any image. Rather, its scope of application is very limited: the neural network must first be “trained” with a very large number of images (several thousand). It learns which characteristics are decisive for images belonging to a certain category. Thus, the neural network can only correctly classify images whose category it already knows. For example, a network that is supposed to distinguish between dogs and cats cannot recognize other animals, but rather sorts them into one of the two familiar categories. However, a trained neural network can fulfil its task much faster than humans ever could. Therefore, image recognition methods are already being used, e.g. in self-driving cars to detect various objects in road traffic (oncoming traffic, pedestrians, etc.) or in skin cancer detection."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "slug": "decision-trees",
+  "title": "Classification with Decision Trees",
+  "subtitle": "The Good-Monkey-Bad-Monkey Game",
+  "teaser": "How does a computer make decisions on its own? The class develops its own decision trees and finds out which monkeys bite.",
+  "audience": [
+    "Primary school",
+    "Lower secondary",
+    "Upper secondary"
+  ],
+  "about": "How does a computer make decisions independently? How does a computer decide whether a person is athletic, should get a loan, etc.? Such classification processes are a frequent application of AI. In this activity, students have the opportunity to create their own classification model using a decision tree. In the end, the best of the students’ models is selected for further classification tasks.",
+  "ideas": [
+    "AI classifies data based on patterns.",
+    "AI uses the classification model that best fits the given data.",
+    "Classification models are not perfect.",
+    "Certain combinations of characteristics indicate a certain category."
+  ],
+  "needs": [
+    "Monkey cards (preparation: cut out from the template, alternatively use the digital version)",
+    "Blackboard with magnets or pinboard"
+  ],
+  "howto": "Students examine how a series of sample elements (training data) belongs to a category. To do this, they work in pairs to develop criteria that can be used to classify new elements. Subsequently, the resulting models are tested with new examples (test data) and the accuracy of the prediction is determined.",
+  "materials": {
+    "cards-print": {
+      "label": "Monkey cards (print template)"
+    },
+    "cards-presentation": {
+      "label": "Monkey cards (presentation)"
+    },
+    "features": {
+      "label": "Overview of the monkeys’ characteristics"
+    },
+    "cow-horse": {
+      "label": "Alternative face cards (cow and horse)",
+      "note": "Thanks to Aman Yadav and CT4EDU for this alternative to the monkey cards."
+    }
+  },
+  "links": {},
+  "sections": [
+    {
+      "id": "context",
+      "title": "Context",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We are animal keepers in a zoo and responsible for feeding the monkeys. The monkeys look very cute, but we have to be careful because some monkeys bite. We already know whether the monkeys in the zoo bite. However, new monkeys will be joining the group soon and we need to consider how to find out which new monkeys bite and which don’t – preferably without getting too close to their teeth."
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "title": "Activity Description",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Depending on the target group, you choose the elementary game version with 20 picture cards (blue) or the advanced version with 40 picture cards (blue and green). These 20 or 40 monkeys are all the animals of the zoo, i.e. we already know whether they bite. They are split into *training data* and *test data*. Based on the training data, we think of criteria that determine whether the monkeys bite and check their reliability using the test data. The training data – subdivided into the two categories biting and non-biting – is pinned clearly visible on the board. The test data is not revealed at first."
+        },
+        {
+          "type": "p",
+          "text": "You can think of rules by which to distinguish the monkeys yourself or use one of the proposals below (using reduced subsets is also possible). The rules that apply in the examples are illustrated with decision trees."
+        },
+        {
+          "type": "p",
+          "text": "First, make your students aware of the details they could focus on by illustrating the procedure with an example. For example, compare the monkey cards 01 to 04 and 05 to 08. In this example, the shape of the mouth is an indication of biting monkeys, but not the eyes (Fig. 1)."
+        },
+        {
+          "type": "figure",
+          "number": 1,
+          "src": "/images/activities/decision-trees/abb1-zaehne-en.png",
+          "alt": "Eight monkey cards: on the left four biting monkeys with bared teeth, on the right four non-biting monkeys",
+          "caption": "In this simple example all monkeys with bared teeth are biting",
+          "size": "m"
+        },
+        {
+          "type": "p",
+          "text": "Alternatively, with older students, you can also start with the simple version of the game (Version 1) to demonstrate the rules and the necessary procedure."
+        },
+        {
+          "type": "variant",
+          "title": "Version 1 (blue)",
+          "data": [
+            {
+              "title": "Version 1 training data",
+              "rows": [
+                {
+                  "label": "biting",
+                  "value": "6, 7, 8, 15"
+                },
+                {
+                  "label": "non-biting",
+                  "value": "1, 2, 4, 9, 12, 14, 17, 18"
+                }
+              ]
+            },
+            {
+              "title": "Version 1 test data",
+              "rows": [
+                {
+                  "label": "biting",
+                  "value": "3, 5, 11, 19"
+                },
+                {
+                  "label": "non-biting",
+                  "value": "10, 13, 16, 20"
+                }
+              ]
+            }
+          ],
+          "tree": {
+            "q": "Does it smile?",
+            "yes": "Biting",
+            "no": {
+              "q": "X-shaped eyes?",
+              "yes": "Biting",
+              "no": "Non-biting"
+            }
+          }
+        },
+        {
+          "type": "variant",
+          "title": "Version 2 (blue & green)",
+          "data": [
+            {
+              "title": "Version 2 training data",
+              "rows": [
+                {
+                  "label": "biting",
+                  "value": "1, 2, 5, 9, 10, 14, 15, 16, 17, 28, 33, 35, 36"
+                },
+                {
+                  "label": "non-biting",
+                  "value": "4, 7, 12, 19, 22, 23, 24, 25, 30, 32, 37, 38, 39, 40"
+                }
+              ]
+            },
+            {
+              "title": "Version 2 test data",
+              "rows": [
+                {
+                  "label": "biting",
+                  "value": "6, 13, 18, 34"
+                },
+                {
+                  "label": "non-biting",
+                  "value": "3, 8, 11, 20, 21, 26, 27, 29, 31"
+                }
+              ]
+            }
+          ],
+          "tree": {
+            "q": "Open mouth?",
+            "yes": "Biting",
+            "no": {
+              "q": "At least one eye open?",
+              "yes": {
+                "q": "Accessory?",
+                "yes": "Non-biting",
+                "no": "Biting"
+              },
+              "no": "Non-biting"
+            }
+          }
+        },
+        {
+          "type": "p",
+          "text": "The students form teams of two and use the training data to develop criteria for distinguishing biting from non-biting monkeys. These must be noted down so clearly that they can be applied by another team afterwards. One way to record the criteria is a decision tree: the presence or absence of a particular characteristic permits a clear assignment to one of the groups. The use of decision trees is optional; alternatively, it is also possible to explicitly write down decision rules. At the end of this *training phase*, the criteria formulated are exchanged with another team."
+        },
+        {
+          "type": "p",
+          "text": "Now the students are shown the pictures of the remaining monkeys (test data) one after the other. For each picture, the teams decide whether the monkey bites or not using the set of rules developed by another team. Each team notes down its decisions. After all monkeys have been shown, the class evaluates which team has assessed the biting behaviour of the most monkeys correctly. It becomes apparent that many classification models categorize most monkeys correctly, but that it is difficult to classify all animals properly. For us as animal keepers, it is therefore wise to use the most successful model when feeding the new monkeys, even if it doesn’t guarantee that we will never get bitten."
+        },
+        {
+          "type": "figure",
+          "number": 2,
+          "src": "/images/activities/decision-trees/abb2-aeffchen21.png",
+          "alt": "Monkey card number 21 with a mask over its eyes",
+          "caption": "For monkey 21, no explicit criteria can be derived from the data",
+          "size": "s"
+        },
+        {
+          "type": "p",
+          "text": "In the advanced version, picture no. 21 (see Fig. 2) can be used to illustrate the problems of an AI system when the characteristics of an element differ significantly from the training data. We have no experience with the characteristics of picture no. 21, because this monkey has a new, unknown mouth shape. Accordingly, a meaningful assignment of the monkey is not possible. In practice, the behaviour of an AI system is very difficult to predict in this case. Instead of picture no. 21, you can also use the picture of a completely different animal to emphasize the difference from the elements shown so far."
+        },
+        {
+          "type": "p",
+          "text": "Subsequently, these examples can be applied to reality: a bank unexpectedly refuses a loan to a specific customer, or a self-driving car recognizes leaves on the road as a dangerous situation and mistakenly slams on the brakes. In such situations, AI can also be dangerous if it is no longer comprehensible how its decisions were made."
+        },
+        {
+          "type": "figure",
+          "number": 3,
+          "src": "/images/activities/decision-trees/abb3-tafel.jpg",
+          "alt": "Monkey cards on a blackboard, sorted into the two columns “biting” and “non-biting”",
+          "caption": "Training data split into two categories",
+          "size": "l"
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Category formation is made possible by recognizing repetitive patterns in individual elements. But how do these aspects relate to artificial intelligence?"
+        },
+        {
+          "type": "p",
+          "text": "In so-called *supervised learning*, the AI system observes a series of input and output pairs (training data) and learns how they relate to each other as well as which patterns are typical for which category. This knowledge is then used to classify new elements into the categories. Test data, whose categories we know but the AI system doesn’t, is used to determine the quality of the learned classification model."
+        },
+        {
+          "type": "p",
+          "text": "The same principle is used for neural networks and other AI applications. This procedure can lead to various problems, because no model is perfect. Depending on the training data, the classification model can overweight or neglect certain characteristics of the training data so that no general statements and, thus, no correct classification of unknown elements is possible. A lot of training data can help to reduce these effects, but does not always lead to more accurate results, since too much training data can also result in *overfitting*. In this case, the AI system learns the training data “by heart” and is no longer able to generalize to new data."
+        },
+        {
+          "type": "p",
+          "text": "It makes sense to address these aspects of machine learning as part of the activity. When applying their rules in the test phase, let the students explain which characteristics they used to classify the monkeys. This illustrates that the students have created different sets of rules. Point out that a classification model is unlikely to be 100% accurate and that the model that best classifies the test data is chosen in the end. Have students describe their own “learning process” and then compare it to that of a computer."
+        }
+      ]
+    }
+  ]
+}

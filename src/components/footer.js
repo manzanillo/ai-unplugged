@@ -1,40 +1,30 @@
 import React from "react"
 
-import { COLORS } from "../styles/constants"
+import { useI18n } from "./i18n"
 
-const Footer = () => (
-  <footer
-    style={{
-      padding: "1rem",
-      backgroundColor: COLORS.lightGray,
-    }}
-  >
-    <div
-      style={{
-        display: "grid",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gridTemplateColumns: "repeat(auto-fit, minmax(200px, 240px))",
-        padding: "1rem 2rem",
-        fontSize: ".85rem",
-      }}
-    >
-      <div style={{ color: COLORS.blue, fontWeight: 700 }}>
-        <a
-          style={{ textDecoration: "none" }}
-          href="mailto:stefan.seegerer@fau.de"
-        >
-          Contact Us
-        </a>
+const Footer = () => {
+  const { site } = useI18n()
+  const t = site.footer
+
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-top">
+          <span className="footer-brand">AI Unplugged</span>
+          <a href="mailto:hi@aiunplugged.org">{t.contact}</a>
+        </div>
+        <p>{t.madeBy}</p>
+        <p className="footer-small">{t.credits}</p>
+        <p className="footer-small">{t.license}</p>
+        <img
+          src="https://vg08.met.vgwort.de/na/6f46d9aa700441e99585aac5902baee2"
+          width="1"
+          height="1"
+          alt=""
+        />
       </div>
-      <div style={{ color: COLORS.gray }}>
-        Made with <span style={{ color: "#e25555" }}>&#9829;</span>
-        {` `}
-        by Stefan Seegerer and Annabel Lindner
-      </div>
-      <img src="https://vg08.met.vgwort.de/na/6f46d9aa700441e99585aac5902baee2" width="1" height="1" alt="" />
-    </div>
-  </footer>
-)
+    </footer>
+  )
+}
 
 export default Footer

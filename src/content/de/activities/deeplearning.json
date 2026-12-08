@@ -1,0 +1,183 @@
+{
+  "slug": "deeplearning",
+  "title": "#deeplearning",
+  "subtitle": "Erkennen von Bildern mit neuronalen Netzen",
+  "teaser": "Wie erkennt ein Computer, ob auf einem Foto eine Katze ist? In Dreiergruppen spielt die Klasse ein neuronales Netz nach – Schicht für Schicht.",
+  "audience": [
+    "Sekundarstufe I",
+    "Sekundarstufe II"
+  ],
+  "about": "Wie kann ein Computer eigentlich Dinge „erkennen“? Wie entscheidet ein Computer, ob auf einem Foto eine Katze abgebildet ist? Wie kann er Gebäude von Menschen unterscheiden? Gegenstände oder Objekte anhand ihrer Form bzw. ihres Äußeren zu erkennen ist für Menschen sehr leicht. Für den Computer, der beispielsweise in einem selbstfahrenden Auto die Objekte in seiner Umgebung erkennen muss, stellt dies jedoch eine komplexe Aufgabe dar. In dieser Aktivität haben Schülerinnen und Schüler die Möglichkeit, selbst nachzuvollziehen, wie Computer den Inhalt von Bildern erkennen.",
+  "ideas": [
+    "Neuronale Netze ordnen Eingaben bestimmte Ausgaben zu: Rohdaten, wie z. B. Bilder, erhalten eine Klassifizierung, indem beispielsweise den Objekten im Bild Begriffe zugeordnet werden.",
+    "Neuronale Netze bestehen aus unterschiedlichen Abstraktionsschichten, die zunehmend komplexere Merkmale identifizieren.",
+    "Die Klassen von Objekten, die erkannt werden sollen, müssen der KI bereits bekannt sein."
+  ],
+  "needs": [
+    "Fotokarten von Häusern, Katzen und Autos für jede Gruppe"
+  ],
+  "howto": "Die Schülerinnen und Schüler stellen den Bilderkennungsprozess eines (vereinfachten) neuronalen Netzes nach. Dabei nehmen sie die Rollen der unterschiedlichen Schichten innerhalb eines solchen Netzes ein. Sie extrahieren Merkmale aus einem Foto und klassifizieren das Bild. Dabei erkennen sie die Grenzen des Systems und überlegen, welche Modifikationen am Netz notwendig sind, um bessere Ergebnisse mit ihrem Netz zu erzielen.",
+  "materials": {
+    "photo-cards": {
+      "label": "Fotokarten"
+    }
+  },
+  "links": {},
+  "sections": [
+    {
+      "id": "kontext",
+      "title": "Kontext",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Als Menschen verlassen wir uns stark auf das, was wir sehen. Sehen wir eine Katze, wissen wir sofort, dass es eine Katze ist, sehen wir einen Hund, erkennen wir auch diesen sofort. Ein Computer kann dies hingegen nicht so leicht feststellen, aber er kann es lernen – genauso wie wir das im Kleinkindalter getan haben. Dazu zeigen wir dem Computer sehr viele Bilder von Hunden, aber auch von anderen Tieren. Der Computer lernt dann selbst, anhand welcher Muster er einen Hund von einer Katze unterscheiden kann. Richtig trainiert kann der Computer dann nicht nur Bilder automatisch beschriften, sondern auch Hautkrebs erkennen oder – verbaut in einem Auto – auf Hindernisse reagieren."
+        }
+      ]
+    },
+    {
+      "id": "ablauf",
+      "title": "Ablauf",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thematisieren Sie zu Beginn, wie ein Computer wohl den Inhalt eines Bildes erkennt. Antworten werden sich häufig auf definierte Regeln oder den Vergleich mit einer Bilddatenbank beziehen, heutzutage gehen Computer dabei jedoch anders vor."
+        },
+        {
+          "type": "p",
+          "text": "Teilen Sie die Schülerinnen und Schüler in Dreiergruppen auf, jede Gruppe erhält einen Stapel von Fotokarten. In jeder Gruppe gibt es drei Rollen, die jeweils eine Schicht eines neuronalen Netzes repräsentieren (siehe Abb. 4). Die Aufgaben der Rollen sind im Einzelnen:"
+        },
+        {
+          "type": "roles",
+          "items": [
+            {
+              "label": "A",
+              "text": "zieht ein Bild aus dem Stapel von Fotokarten (B und C sollen das Bild nicht sehen!), erstellt zwei unterschiedliche Skizzen davon (je 30 Sekunden) und gibt diese an B weiter. Dabei wird darauf geachtet, dass C die Skizzen nicht sieht."
+            },
+            {
+              "label": "B",
+              "text": "erhält die Skizzen von A und prüft, ob viereckige Formen, dreieckige Formen oder runde Formen enthalten sind. Dann gibt B die gesammelten Informationen an C weiter."
+            },
+            {
+              "label": "C",
+              "text": "wertet die erhaltenen Informationen anhand der folgenden Tabelle aus und verkündet, ob es sich beim ursprünglichen Bild um ein Haus, ein Auto oder eine Katze handelt."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Viereckige Form?",
+            "Dreieckige Form?",
+            "Runde Form?"
+          ],
+          "rows": [
+            [
+              "Haus",
+              "Ja",
+              "Ja",
+              "Nein"
+            ],
+            [
+              "Auto",
+              "Ja",
+              "Nein",
+              "Ja"
+            ],
+            [
+              "Katze",
+              "Nein",
+              "Ja",
+              "Ja"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Zuletzt stellt A fest, ob die Lösung stimmt."
+        },
+        {
+          "type": "figure",
+          "number": 4,
+          "src": "/images/activities/deeplearning/abb4-rollen.png",
+          "alt": "Ablauf mit drei Kindern: A skizziert ein Katzenfoto, B prüft die Skizzen auf Formen, C ruft „Katze“",
+          "caption": "Die einzelnen Rollen für Schülerinnen und Schüler",
+          "size": "l"
+        },
+        {
+          "type": "p",
+          "text": "Lassen Sie die Schülerinnen und Schüler das Spiel in wechselnden Rollen ausprobieren. Es besteht auch die Möglichkeit, eine Rolle von zwei Schülerinnen bzw. Schülern ausüben zu lassen bzw. jeder Rolle explizit drei Schülerinnen und Schüler zuzuordnen, welche dann jeweils ein Neuron (d. h. einen Knoten der Schicht) und keine ganze Schicht mehr darstellen."
+        },
+        {
+          "type": "p",
+          "text": "Nach kurzem Ausprobieren geben Sie den Gruppen weitere Bilder, die nicht zu den Kategorien passen, welche das Netz erkennen kann, oder Merkmale aufweisen, die eine eindeutige Klassifizierung nicht zulassen. Ein Bild von einem Hund wird beispielsweise vom Netz nicht korrekt erkannt – ganz einfach, weil das Netz die Kategorie „Hund“ nicht kennt. Basierend auf dieser Feststellung überlegen die Schülerinnen und Schüler nun, wie das Netz verändert und erweitert werden kann, um in Zukunft auch Hunde oder weitere andere Objekte erkennen zu können."
+        },
+        {
+          "type": "p",
+          "text": "Zunächst muss dafür eine neue Ausgabekategorie eingeführt werden. Gleichzeitig reicht allerdings auch die Anzahl der vom Netz identifizierten Merkmale nicht mehr aus, sodass entweder weitere Merkmale gefunden werden müssen, die die Unterscheidung der Kategorien erlauben, oder mehrere Merkmale zu einem komplexen Muster zusammengefasst werden müssen. Dieses Zusammenfassen entspricht letztlich dem Hinzufügen weiterer Schichten im neuronalen Netz. Als Hilfestellung eignet sich etwa Abb. 6, anhand der Sie den Schülerinnen und Schülern das Kombinieren von einfachen Merkmalen zu komplexeren Mustern verdeutlichen können."
+        }
+      ]
+    },
+    {
+      "id": "hintergrund",
+      "title": "Hintergrund",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In Situationen, in denen ein zu lösendes Problem nur schwer in logische Regeln übersetzt werden kann, werden häufig künstliche neuronale Netze eingesetzt. Zu diesen Problemen gehören das Verständnis von Texten oder das Erkennen von Objekten in Bildern. Die Entwurfsidee für künstliche neuronale Netze entstammt der Neurobiologie und orientiert sich am Aufbau des menschlichen Gehirns. Analog zu einer menschlichen Nervenzelle, die verschiedene Reize verarbeitet und einen Impuls weitergibt, verarbeitet auch ein künstliches Neuron verschiedene Eingaben und kann ein Signal weitergeben. Die Eingabekanten sind mit einem Gewicht versehen, d. h. sie haben einen unterschiedlich starken Einfluss auf die Ausgabe des Neurons. Ein künstliches Neuron ist damit zwar entfernt an die Funktionsweise eines menschlichen Neurons angelehnt, funktioniert aber eher wie ein einfacher Taschenrechner: Es multipliziert die Kantengewichte und Eingabewerte, addiert diese und gibt ein Ergebnis weiter."
+        },
+        {
+          "type": "p",
+          "text": "Genau wie im menschlichen Nervensystem hängen viele Neuronen zusammen und bilden auf diese Weise ein Netz. Die Neuronen werden dabei in Schichten angeordnet. Je nach Komplexität eines Problems kann ein Netz aus zwei, aber auch aus mehr Schichten bestehen. In der Ausgangssituation dieser Aktivität sind es drei. Hat ein Netz weitere Schichten zwischen Ein- und Ausgabeschicht, so spricht man von *Deep Learning*."
+        },
+        {
+          "type": "figure",
+          "number": 5,
+          "src": "/images/activities/deeplearning/abb5-netze.png",
+          "alt": "Zwei neuronale Netze: links ein einfaches Netz mit zwei Schichten, rechts ein tieferes Netz mit einer zusätzlichen Zwischenschicht",
+          "caption": "Bsp. für künstliche neuronale Netze. Links: einfaches Netz, rechts: „tieferes“ Netz",
+          "size": "m"
+        },
+        {
+          "type": "p",
+          "text": "In der Praxis funktioniert die Bilderkennung bzw. -klassifikation meist über sogenannte *Convolutional Neural Networks*, welche darauf spezialisiert sind, selbständig Muster zu erkennen und sich daher sehr gut eignen, um Bilder zu klassifizieren. Diese Art von neuronalen Netzen zeichnet sich dadurch aus, dass sie sogenannte *Convolutions* (Faltungen) nutzt, um Merkmale und Muster aus Eingabedaten zu extrahieren. Mittlerweile können diese Netze Bilder schneller klassifizieren als Menschen."
+        },
+        {
+          "type": "figure",
+          "number": 6,
+          "src": "/images/activities/deeplearning/abb6-ebenen.jpg",
+          "alt": "Drei Bildgruppen: einfache Kanten und Formen, komplexere Formen wie Reifen oder Ohren, ganze Objekte wie Häuser und Katzen",
+          "caption": "Neuronale Netze identifizieren immer komplexere Merkmale über mehrere Ebenen",
+          "size": "l"
+        },
+        {
+          "type": "p",
+          "text": "Wie funktioniert das genau? Digitale Fotos sind aus kleinen Farbelementen – den Pixeln – zusammengesetzt, die in einem Raster angeordnet sind. Jedes Pixel hat einen gewissen Farbwert. Für den Computer sind Fotos anders als für uns Menschen also zunächst nur Zahlenwerte. Netze zur Bilderkennung versuchen anfangs einfache Merkmale – sogenannte *Features* – zu erkennen. Dazu werden Filter über das Bild gelegt. Das ähnelt dem, was wir in Fotobearbeitungsprogrammen machen, wenn wir dort beispielsweise den Hochpassfilter anwenden (siehe Abb. 7). Letztlich handelt es sich hierbei um eine mathematische Berechnung, welche mehrere Bildpunkte erfasst und mit einem Filter zu einem neuen Bildpunkt verrechnet. Je nach Filter kann so beispielsweise in einem ersten Schritt erkannt werden, dass sich Pixel mit ähnlichen Helligkeitswerten zu Kanten verbinden lassen. Auf einer weiteren Ebene werden dann Merkmale wie horizontale und vertikale Linien, Kreise oder Ecken extrahiert. Gängige Bildbearbeitungsprogramme wie Gimp erlauben das Eingeben solcher Filter in Form einer Matrix, eine gute Möglichkeit, deren Wirkung selbst auszuprobieren."
+        },
+        {
+          "type": "gallery",
+          "number": 7,
+          "caption": "Anwendung eines Filters",
+          "items": [
+            {
+              "src": "/images/activities/deeplearning/abb7-original.jpg",
+              "alt": "Foto eines VW-Busses unter Palmen"
+            },
+            {
+              "src": "/images/activities/deeplearning/abb7-filter.jpg",
+              "alt": "Dasselbe Foto nach Anwendung eines Hochpassfilters: nur die Kanten sind sichtbar"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Im Spiel fungieren die Zeichnungen, die von den Schülerinnen und Schülern angefertigt werden, ebenfalls als Filter, da hier die zentralen Elemente des auf dem Foto abgebildeten Objekts extrahiert werden. Anhand der Skizzen werden anschließend geometrische Formen in den Bildern identifiziert. Die Nutzung von nur drei Merkmalen stellt hierbei eine starke Vereinfachung gegenüber einem realen neuronalen Netz dar, welches über mehrere Millionen Neuronen in einer Vielzahl von Schichten verfügt. Auf den ersten Ebenen eines neuronalen Netzes findet sich eine Vielzahl derartiger einfacher und eher geometrischer Filter. Die hier erkannten Muster werden (wieder durch die Anwendung von Filtern) anschließend zu komplexeren Mustern zusammengesetzt. Auf „tieferen Ebenen“ können damit nicht mehr nur Ecken und Kanten, sondern auch Teile von Objekten, wie Augen oder Fellpartien, und schließlich auch vollständige Objekte, wie etwa Hunde oder Katzen, erkannt werden. Während des Verarbeitungsprozesses werden immer wieder (überflüssige) Informationen verworfen, da beispielsweise die exakte Position einer diagonalen Linie auf einem Bild für die Erkennung eines Objekts in vielen Fällen von untergeordnetem Interesse ist. Am Ende steht eine Wahrscheinlichkeit, mit der ein Bild einer bestimmten Kategorie zugeordnet werden kann."
+        },
+        {
+          "type": "p",
+          "text": "Ein neuronales Netz kann jedoch nicht ohne Weiteres den Inhalt jedes Bildes erkennen. Vielmehr ist der Anwendungsrahmen sehr begrenzt: Das neuronale Netz muss mit einer sehr großen Menge von Bildern (mehrere Tausend) zunächst „trainiert“ werden. Dabei lernt es, welche Merkmale für Bilder, die zu einer bestimmten Kategorie gehören, entscheidend sind. Somit kann das neuronale Netz auch nur Bilder korrekt klassifizieren, deren Kategorie ihm bekannt ist. Z. B. kann ein Netz, welches Hunde und Katzen unterscheiden soll, keine anderen Tiere erkennen, sondern sortiert sie vielmehr in eine der beiden bekannten Kategorien ein. Ein trainiertes neuronales Netz kann seine Aufgabe jedoch deutlich schneller erfüllen, als Menschen das jemals könnten. Daher werden Bilderkennungsverfahren z. B. in selbstfahrenden Autos zur Erkennung verschiedener Objekte im Straßenverkehr (Gegenverkehr, Fußgänger etc.) oder in der Hautkrebserkennung bereits eingesetzt."
+        }
+      ]
+    }
+  ]
+}
